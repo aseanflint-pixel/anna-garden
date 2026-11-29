@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-11-30 05:18",
+ "built": "2026-11-30 05:19",
  "base": "p6/",
  "videos": {
   "P6-CL-101": {
@@ -141,6 +141,16 @@
     "seconds": 198.6,
     "bytes": 3072066,
     "sha256": "ae942ce31ea8815d99e65592e3a64694c52636ad5cdd9b1246c98f1387af5a24"
+   }
+  },
+  "P6-CL-119": {
+   "zh": {
+    "mp4": "P6-CL-119_zh.mp4",
+    "vtt": "P6-CL-119_zh.vtt",
+    "poster": "P6-CL-119_zh.jpg",
+    "seconds": 205.2,
+    "bytes": 3294731,
+    "sha256": "ec863f17240e8033f83aabc8536eae12717566d96d7ace926ff3f7824bc6299f"
    }
   },
   "P6-EN-101": {
@@ -483,6 +493,66 @@
     "seconds": 198.9,
     "bytes": 2938907,
     "sha256": "17293c57907a8bf15f6f730b34b5dc4e06edacb2fee5ccbc74b8de005513741b"
+   }
+  },
+  "P6-HCL-101": {
+   "zh": {
+    "mp4": "P6-HCL-101_zh.mp4",
+    "vtt": "P6-HCL-101_zh.vtt",
+    "poster": "P6-HCL-101_zh.jpg",
+    "seconds": 216.3,
+    "bytes": 3198287,
+    "sha256": "abb97176993a5050dce45f7e6339d90aaa445e15c1e1df6cf5126e52c1d30b24"
+   }
+  },
+  "P6-HCL-102": {
+   "zh": {
+    "mp4": "P6-HCL-102_zh.mp4",
+    "vtt": "P6-HCL-102_zh.vtt",
+    "poster": "P6-HCL-102_zh.jpg",
+    "seconds": 215.1,
+    "bytes": 3308808,
+    "sha256": "8629ce8d9b35e8a7e408f1ce4a7dd859df547d68deb9c93ca5dcb2c97719219d"
+   }
+  },
+  "P6-HCL-103": {
+   "zh": {
+    "mp4": "P6-HCL-103_zh.mp4",
+    "vtt": "P6-HCL-103_zh.vtt",
+    "poster": "P6-HCL-103_zh.jpg",
+    "seconds": 223.5,
+    "bytes": 3423394,
+    "sha256": "e1dd9a157cc3e010a8af9fb1ca2164b71298f9ee48bc545b61527befb4b70a29"
+   }
+  },
+  "P6-HCL-104": {
+   "zh": {
+    "mp4": "P6-HCL-104_zh.mp4",
+    "vtt": "P6-HCL-104_zh.vtt",
+    "poster": "P6-HCL-104_zh.jpg",
+    "seconds": 233.7,
+    "bytes": 4378315,
+    "sha256": "08bcefab368011e1908685b825acb28c7584921416df2a489d544c59fd2187fe"
+   }
+  },
+  "P6-HCL-105": {
+   "zh": {
+    "mp4": "P6-HCL-105_zh.mp4",
+    "vtt": "P6-HCL-105_zh.vtt",
+    "poster": "P6-HCL-105_zh.jpg",
+    "seconds": 213.9,
+    "bytes": 4564207,
+    "sha256": "18c25df4d35e25023b714ef0187b2e65488bfc08aef5cbce6293069d003bcf90"
+   }
+  },
+  "P6-HCL-106": {
+   "zh": {
+    "mp4": "P6-HCL-106_zh.mp4",
+    "vtt": "P6-HCL-106_zh.vtt",
+    "poster": "P6-HCL-106_zh.jpg",
+    "seconds": 204.1,
+    "bytes": 3194576,
+    "sha256": "1c874aa46727f8ea1612df0899cc1b587f189d2e99f1b915920cd94702e79389"
    }
   },
   "P6-MA-101": {
