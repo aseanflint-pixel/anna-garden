@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-11-28 20:35",
+ "built": "2026-11-29 13:53",
  "base": "p3/",
  "videos": {
   "P3-CL-118": {
@@ -118,9 +118,9 @@
     "mp4": "P3-CL-129_zh.mp4",
     "vtt": "P3-CL-129_zh.vtt",
     "poster": "P3-CL-129_zh.jpg",
-    "seconds": 207.6,
-    "bytes": 3032366,
-    "sha256": "0265fc8aaa5136b6e5c8a28400c3e9099a3a16b3b535b8e6d1d90831a0233666"
+    "seconds": 211.7,
+    "bytes": 3315000,
+    "sha256": "ead48f0278cb17c9165a4359e6628b73c3d9d2cace194136e31bba0965d93ad3"
    }
   },
   "P3-CL-130": {
@@ -426,17 +426,17 @@
     "mp4": "P3-EN-117_en.mp4",
     "vtt": "P3-EN-117_en.vtt",
     "poster": "P3-EN-117_en.jpg",
-    "seconds": 194.3,
-    "bytes": 3054680,
-    "sha256": "b23a2aba82d6c5900e8453fbf0af98700703836b15639ce71484f411ee85401b"
+    "seconds": 207.7,
+    "bytes": 3406892,
+    "sha256": "87ce830a70b7bd17a088b89e46fe14a8afefda3e4642a7120d0148a6368559a5"
    },
    "zh": {
     "mp4": "P3-EN-117_zh.mp4",
     "vtt": "P3-EN-117_zh.vtt",
     "poster": "P3-EN-117_zh.jpg",
-    "seconds": 222.8,
-    "bytes": 3290879,
-    "sha256": "854caf89a4fcd25327d8cdb964e25fac1871d60884d4cef4585454612340f4ba"
+    "seconds": 235.9,
+    "bytes": 3604462,
+    "sha256": "6c5dd7f8febdb1c8d292002cae506a737ca42560aff336d4668a6e4db01269f0"
    }
   },
   "P3-HCL-101": {
@@ -494,9 +494,9 @@
     "mp4": "P3-HCL-106_zh.mp4",
     "vtt": "P3-HCL-106_zh.vtt",
     "poster": "P3-HCL-106_zh.jpg",
-    "seconds": 207.9,
-    "bytes": 3070322,
-    "sha256": "0e1d10a0246d07155d664940ed1f064b9c14c15d1a9f1b023b3ac8d84d76fb20"
+    "seconds": 214.4,
+    "bytes": 3370607,
+    "sha256": "0d6a841680597989419d95ccf0e34fd674c2d902601f04d27733d9507d3e40b9"
    }
   },
   "P3-MA-101": {
