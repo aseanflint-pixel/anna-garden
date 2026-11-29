@@ -3,6 +3,36 @@
  "built": "2026-11-30 05:17",
  "base": "p6/",
  "videos": {
+  "P6-CL-101": {
+   "zh": {
+    "mp4": "P6-CL-101_zh.mp4",
+    "vtt": "P6-CL-101_zh.vtt",
+    "poster": "P6-CL-101_zh.jpg",
+    "seconds": 216.8,
+    "bytes": 3156195,
+    "sha256": "8206a4bfb4b6744cbd154184c347ed674f66906c1a28cabeaabf0913149168a6"
+   }
+  },
+  "P6-CL-102": {
+   "zh": {
+    "mp4": "P6-CL-102_zh.mp4",
+    "vtt": "P6-CL-102_zh.vtt",
+    "poster": "P6-CL-102_zh.jpg",
+    "seconds": 207.0,
+    "bytes": 3132654,
+    "sha256": "28b9a7b621a2a6d302380d0ec65c2815f65e9b9f8da82af46737dc69c22653ee"
+   }
+  },
+  "P6-CL-107": {
+   "zh": {
+    "mp4": "P6-CL-107_zh.mp4",
+    "vtt": "P6-CL-107_zh.vtt",
+    "poster": "P6-CL-107_zh.jpg",
+    "seconds": 202.6,
+    "bytes": 3046339,
+    "sha256": "499f11cba71ef990a964c0404b0076dbb6061dabbed4e47f33b8e3af7a369ed7"
+   }
+  },
   "P6-EN-101": {
    "en": {
     "mp4": "P6-EN-101_en.mp4",
@@ -253,6 +283,96 @@
     "seconds": 205.2,
     "bytes": 3121813,
     "sha256": "72523763191345eb8c800b48ca91bc6a1848765d7750cfffadd760206e6b6b59"
+   }
+  },
+  "P6-EN-115": {
+   "en": {
+    "mp4": "P6-EN-115_en.mp4",
+    "vtt": "P6-EN-115_en.vtt",
+    "poster": "P6-EN-115_en.jpg",
+    "seconds": 181.7,
+    "bytes": 2942589,
+    "sha256": "2519f28a16cfb0e8852e813ee6ac2b41f1bef54aaa1d565ab0a31e708f7168a2"
+   },
+   "zh": {
+    "mp4": "P6-EN-115_zh.mp4",
+    "vtt": "P6-EN-115_zh.vtt",
+    "poster": "P6-EN-115_zh.jpg",
+    "seconds": 202.2,
+    "bytes": 3085321,
+    "sha256": "1c8467f5622e37053d3427f535d4f147adf45b9291260fc2b02399b2c8558a7d"
+   }
+  },
+  "P6-EN-116": {
+   "en": {
+    "mp4": "P6-EN-116_en.mp4",
+    "vtt": "P6-EN-116_en.vtt",
+    "poster": "P6-EN-116_en.jpg",
+    "seconds": 188.8,
+    "bytes": 2908967,
+    "sha256": "7f647fef664518e8e61293590dc8fca2d98bc44e7262aaad660089f437a663ac"
+   },
+   "zh": {
+    "mp4": "P6-EN-116_zh.mp4",
+    "vtt": "P6-EN-116_zh.vtt",
+    "poster": "P6-EN-116_zh.jpg",
+    "seconds": 202.3,
+    "bytes": 2941402,
+    "sha256": "8d1f4f71f9af5975941a18de4bc6e93b49b50b0833f2d7caa6fe15fd38461e24"
+   }
+  },
+  "P6-EN-117": {
+   "en": {
+    "mp4": "P6-EN-117_en.mp4",
+    "vtt": "P6-EN-117_en.vtt",
+    "poster": "P6-EN-117_en.jpg",
+    "seconds": 188.4,
+    "bytes": 2882593,
+    "sha256": "4289641067d55d0eb7b179763448a919a7067535d634a3e13bf8b3e3ca757d70"
+   },
+   "zh": {
+    "mp4": "P6-EN-117_zh.mp4",
+    "vtt": "P6-EN-117_zh.vtt",
+    "poster": "P6-EN-117_zh.jpg",
+    "seconds": 198.0,
+    "bytes": 2852828,
+    "sha256": "55d7f19e98b87c1d081295868abd4762272e8512e6fee9b5c2ae38c661cf0a63"
+   }
+  },
+  "P6-EN-118": {
+   "en": {
+    "mp4": "P6-EN-118_en.mp4",
+    "vtt": "P6-EN-118_en.vtt",
+    "poster": "P6-EN-118_en.jpg",
+    "seconds": 188.0,
+    "bytes": 2853742,
+    "sha256": "2239dfb71803f6603ff4ab3d71ba97b6d900ae43b16eb96739ee5a67699b7c7a"
+   },
+   "zh": {
+    "mp4": "P6-EN-118_zh.mp4",
+    "vtt": "P6-EN-118_zh.vtt",
+    "poster": "P6-EN-118_zh.jpg",
+    "seconds": 198.9,
+    "bytes": 2874644,
+    "sha256": "1ea71271de8f01342f89969bd0e4d543b0fd44baa1920d82e8d76f1410c0fe14"
+   }
+  },
+  "P6-EN-119": {
+   "en": {
+    "mp4": "P6-EN-119_en.mp4",
+    "vtt": "P6-EN-119_en.vtt",
+    "poster": "P6-EN-119_en.jpg",
+    "seconds": 189.3,
+    "bytes": 2985055,
+    "sha256": "9b4c8654df234789a87cc8b3bf39233f1314f1591c453d835eb6cdfc5ea10006"
+   },
+   "zh": {
+    "mp4": "P6-EN-119_zh.mp4",
+    "vtt": "P6-EN-119_zh.vtt",
+    "poster": "P6-EN-119_zh.jpg",
+    "seconds": 198.9,
+    "bytes": 2938907,
+    "sha256": "17293c57907a8bf15f6f730b34b5dc4e06edacb2fee5ccbc74b8de005513741b"
    }
   },
   "P6-MA-101": {
