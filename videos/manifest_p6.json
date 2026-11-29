@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-11-30 05:10",
+ "built": "2026-11-30 05:11",
  "base": "p6/",
  "videos": {
   "P6-MA-101": {
@@ -109,6 +109,114 @@
     "seconds": 223.5,
     "bytes": 3186878,
     "sha256": "eb3d5d94984f2d48b0db37187d43eace12ca6bdd266e49d29dfe6d384ad15dcc"
+   }
+  },
+  "P6-MA-107": {
+   "en": {
+    "mp4": "P6-MA-107_en.mp4",
+    "vtt": "P6-MA-107_en.vtt",
+    "poster": "P6-MA-107_en.jpg",
+    "seconds": 236.3,
+    "bytes": 3556390,
+    "sha256": "c31b82db16a546c62e5fdaf11d2f0fc30192f731464c49d4a4903b49e8408374"
+   },
+   "zh": {
+    "mp4": "P6-MA-107_zh.mp4",
+    "vtt": "P6-MA-107_zh.vtt",
+    "poster": "P6-MA-107_zh.jpg",
+    "seconds": 236.3,
+    "bytes": 3368316,
+    "sha256": "583c3a31da4e5ef11d884bd4fde91334319d5a2af8c83c19ef309bae8a19fba5"
+   }
+  },
+  "P6-MA-108": {
+   "en": {
+    "mp4": "P6-MA-108_en.mp4",
+    "vtt": "P6-MA-108_en.vtt",
+    "poster": "P6-MA-108_en.jpg",
+    "seconds": 216.5,
+    "bytes": 3240547,
+    "sha256": "68d5f569462718db72bcdd25ca7f997a6eca661928356b81528f8f7866c82255"
+   },
+   "zh": {
+    "mp4": "P6-MA-108_zh.mp4",
+    "vtt": "P6-MA-108_zh.vtt",
+    "poster": "P6-MA-108_zh.jpg",
+    "seconds": 206.0,
+    "bytes": 2921605,
+    "sha256": "9bae0b7ca6a37f169cc79de49585b194fcbc0c681eb4a4fbcc08349e4099a9d0"
+   }
+  },
+  "P6-MA-109": {
+   "en": {
+    "mp4": "P6-MA-109_en.mp4",
+    "vtt": "P6-MA-109_en.vtt",
+    "poster": "P6-MA-109_en.jpg",
+    "seconds": 228.7,
+    "bytes": 3563551,
+    "sha256": "af995c5147f4de72fde40928114c0e8434acbd6afa584da489b85ca575aa169e"
+   },
+   "zh": {
+    "mp4": "P6-MA-109_zh.mp4",
+    "vtt": "P6-MA-109_zh.vtt",
+    "poster": "P6-MA-109_zh.jpg",
+    "seconds": 223.5,
+    "bytes": 3280503,
+    "sha256": "dcd0352d18134ef22b914f0df011c3a01707c84adf68f1186651b8f60bfff840"
+   }
+  },
+  "P6-MA-110": {
+   "en": {
+    "mp4": "P6-MA-110_en.mp4",
+    "vtt": "P6-MA-110_en.vtt",
+    "poster": "P6-MA-110_en.jpg",
+    "seconds": 211.3,
+    "bytes": 3170823,
+    "sha256": "6ebb5f9d437c139045b19aa32e74aebfed3a96153637199ded3b1085b041fc2e"
+   },
+   "zh": {
+    "mp4": "P6-MA-110_zh.mp4",
+    "vtt": "P6-MA-110_zh.vtt",
+    "poster": "P6-MA-110_zh.jpg",
+    "seconds": 220.1,
+    "bytes": 3175419,
+    "sha256": "d7384b723f7b74c2ca80e8600b8b43c3ad2097a955df654a55035c26ae21f50d"
+   }
+  },
+  "P6-MA-111": {
+   "en": {
+    "mp4": "P6-MA-111_en.mp4",
+    "vtt": "P6-MA-111_en.vtt",
+    "poster": "P6-MA-111_en.jpg",
+    "seconds": 216.8,
+    "bytes": 3149846,
+    "sha256": "e691d1c6ef058ec8105e6632966efde482d192cce6f57b6d1f83fbd687dc55a4"
+   },
+   "zh": {
+    "mp4": "P6-MA-111_zh.mp4",
+    "vtt": "P6-MA-111_zh.vtt",
+    "poster": "P6-MA-111_zh.jpg",
+    "seconds": 220.2,
+    "bytes": 3109962,
+    "sha256": "85e711dd708fe077833ceab57fd5cf9ca00815b5d77c1cc5f592d5154ba463bd"
+   }
+  },
+  "P6-MA-112": {
+   "en": {
+    "mp4": "P6-MA-112_en.mp4",
+    "vtt": "P6-MA-112_en.vtt",
+    "poster": "P6-MA-112_en.jpg",
+    "seconds": 220.1,
+    "bytes": 3231296,
+    "sha256": "d9c3d64e92bd975db9065eb4774e8554bed9d928fc4152f3ce68f6973f6d80f9"
+   },
+   "zh": {
+    "mp4": "P6-MA-112_zh.mp4",
+    "vtt": "P6-MA-112_zh.vtt",
+    "poster": "P6-MA-112_zh.jpg",
+    "seconds": 222.0,
+    "bytes": 3109305,
+    "sha256": "80317efc359604e94e2eef273344ae4bab6b74e8c8852a53ebbc6e3275026b3c"
    }
   }
  }
