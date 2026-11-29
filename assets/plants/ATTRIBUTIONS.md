@@ -137,3 +137,22 @@ All photos come from Wikimedia Commons and are used under the licence shown (CC0
 | P5 | 人心果 / Chiku | `p5-chiku.webp` | Sugeesh at Malayalam Wikipedia | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F.jpg |
 | P5 | 红毛榴梿 / Soursop | `p5-soursop.webp` | Damien Boilley from suburbs of Paris, France | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Annona_muricata_1.jpg |
 | P5 | 石榴 / Pomegranate | `p5-pomegranate.webp` | Augustus Binu : flickr | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg |
+| P6 | 雨树 / Rain tree | `p6-raintree.webp` | Chainwit | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2021_%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C_%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5_Giant_Samanea_saman_(CHAMCHURI)_@_Kanchanaburi_02.jpg |
+| P6 | 香灰莉 / Tembusu | `p6-tembusu.webp` | ZKang123 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Tembusu_tree_at_Lawn_E,_Singapore_Botanic_Gardens_20240210_182200.jpg |
+| P6 | 印度紫檀 / Angsana | `p6-angsana.webp` | Ping an Chang | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E5%BA%A6%E7%B4%AB%E6%AA%80_Pterocarpus_indicus_20200807191221_09.jpg |
+| P6 | 孟加拉榕 / Banyan | `p6-banyan.webp` | McKay Savage | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Great_banyan_tree_kol.jpg |
+| P6 | 猴面包树 / Baobab | `p6-baobab.webp` | Ferdinand Reus from Arnhem, Holland | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Baobab_and_elephant,_Tanzania.jpg |
+| P6 | 北美红杉 / Coast redwood | `p6-redwood.webp` | Acroterion | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:US_199_Redwood_Highway.jpg |
+| P6 | 银杏 / Ginkgo | `p6-ginkgo.webp` | Cayambe (derivative: Ginkgotree) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:GINKGOBAUM-2.jpg |
+| P6 | 糖枫 / Sugar maple | `p6-sugarmaple.webp` | Superior National Forest | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Acer_saccharum_1-jgreenlee_(5098070608).jpg |
+| P6 | 夏栎 / English oak | `p6-oak.webp` | (see source page) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg |
+| P6 | 樱花树 / Cherry blossom tree | `p6-cherry.webp` | TANAKA Juuyoh (田中十洋) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Sakura_and_Moss_Pink_-_%E6%A1%9C(%E3%81%95%E3%81%8F%E3%82%89)%E3%81%A8%E8%8A%9D%E6%A1%9C(%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89).jpg |
+| P6 | 凤凰木 / Flame tree | `p6-flametree.webp` | Averette | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Royal_Poinciana.jpg |
+| P6 | 樟树 / Camphor tree | `p6-camphor.webp` | (see source page) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cinnamomum_camphora20050314.jpg |
+| P6 | 红树 / Mangrove | `p6-mangrove.webp` | self | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Rhizophora_mucronata_Propagules.jpg |
+| P6 | 油橄榄 / Olive tree | `p6-olive.webp` | Nickfraser | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Olivesfromjordan.jpg |
+| P6 | 可可树 / Cacao tree | `p6-cacao.webp` | Luisovalles | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Matadecacao.jpg |
+| P6 | 橡胶树 / Rubber tree | `p6-rubber.webp` | Irvin calicut | Public domain | https://commons.wikimedia.org/wiki/File:Tapped_rubber_tree.jpg |
+| P6 | 龙血树 / Dragon's blood tree | `p6-dragonblood.webp` | Alex38 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Dragonblood_tree_in_Socotra_2.jpg |
+| P6 | 狐尾松 / Bristlecone pine | `p6-bristlecone.webp` | Dcrjsr | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Big_bristlecone_pine_Pinus_longaeva.jpg |
+| P6 | 桉树 / Eucalyptus | `p6-eucalyptus.webp` | KobiWiki | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Koala_in_eucalyptus.jpg |
