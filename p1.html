@@ -33,14 +33,6 @@ body{display:flex;flex-direction:column;min-height:100vh;}
 .save-bar button.danger{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
 .save-bar .last-saved{font-size:12px;font-weight:800}
 .topic-meter{font-weight:800;margin:0 0 12px;color:#35582a;line-height:1.45}
-.btn-master{
-  display:block;width:100%;margin-top:10px;padding:12px 16px;border-radius:16px;
-  background:#f0c43a;color:#3d2a04;font-weight:800;font-size:1rem;
-  box-shadow:0 5px 0 #c49216;
-}
-.btn-master:hover{filter:brightness(1.05)}
-.btn-master:active{transform:translateY(2px);box-shadow:0 3px 0 #c49216}
-.btn-master.is-on{background:#e9f6e0;color:#1d3d18;box-shadow:0 5px 0 #b7d9a6}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
   max-width:min(440px, calc(100% - 24px));
@@ -1758,7 +1750,8 @@ function treeSVG(pct){
 }
 
 /* Progress: 5 different questions marked 做对了 bloom a topic (fewer if the bank is smaller).
-   我学会了 forces 100%. 做错了 on a question that was right lowers it again.
+   做错了 on a question that was right lowers it again. There is no manual 我学会了 button any more (removed 2026-12-01);
+   an old `mastered` flag may still sit in saved records but is ignored here.
    Overall 学会了 is the average of topic percents. 还没开花 counts topics under 100%. */
 const PROGRESS_KEY = "anna-garden.p1.progress.v1";   // 一年级 has its own practice record; other grades are never read or written here
 // Progress saved before the original question bank (any record without this tag) is copied once to OLD_PROGRESS_KEY and the garden starts from zero.
@@ -1919,14 +1912,10 @@ function rightCount(topicId){
 }
 function percentFor(topicId){
   const rec = store.topics[topicId];
-  if(rec && rec.mastered) return 100;
   const goal = goalFor(topicId);
   if(goal <= 0) return 0;
   const right = Math.min(goal, rightCount(topicId));
   return Math.max(0, Math.min(100, Math.round(100 * right / goal)));
-}
-function isMastered(topicId){
-  return !!(store.topics[topicId] && store.topics[topicId].mastered);
 }
 function getMark(topicId, qid){
   const rec = store.topics[topicId];
@@ -2050,15 +2039,6 @@ function updateParentBadge(){
   const n = openList().filter(x => x.status === "pending").length;
   el.textContent = String(n); el.hidden = n === 0;
 }
-function setMastered(topicId, yes){
-  if(!knownTopic(topicId)) return;
-  const rec = ensureRec(topicId);
-  rec.mastered = !!yes;
-  writeStore();
-  const practicing = !!document.querySelector(".modal-card.practice-mode");
-  render();
-  if(!practicing && !$("#modal").hidden) openModal(topicId);
-}
 function topicsOf(data, sid){
   return data.topics.filter(t => t.subject_id === sid).map(decorate);
 }
@@ -2080,16 +2060,11 @@ function openModal(id){
   if(!raw) return;
   const t = decorate(raw);
   const canPractice = t.status !== "locked";
-  const flagged = isMastered(t.topic_id);
   const goal = goalFor(t.topic_id);
   I18N.setPage(t.subject_id);
   let help = T("topic.helpGoal", { n: goal });
-  if(flagged) help = T("topic.helpFlagged");
-  else if(t.percent >= 100) help = T("topic.helpDone");
+  if(t.percent >= 100) help = T("topic.helpDone");
   else if(goal <= 0) help = T("topic.helpNone");
-  const masterBtn = flagged
-    ? `<button class="btn-master is-on" type="button" id="btn-master">${T("topic.more")}</button>`
-    : (t.percent >= 100 ? "" : `<button class="btn-master" type="button" id="btn-master">${T("topic.gotIt")}</button>`);
   const sub = tSub(t);
   const box = $("#modal");
   box.innerHTML = `
@@ -2111,17 +2086,12 @@ function openModal(id){
         ${canPractice? T("topic.practice"): T("topic.lockedFirst")}
       </button>
       <p class="practice-note" hidden>${T("topic.bankSoon")}</p>
-      ${masterBtn}
     </div>`;
   box.hidden = false;
   document.body.classList.add("modal-open");
   const prac = $("#btn-practice");
   if(prac && canPractice){
     prac.addEventListener("click", () => { box.querySelector(".practice-note").hidden = false; });
-  }
-  const master = $("#btn-master");
-  if(master){
-    master.addEventListener("click", () => setMastered(t.topic_id, !isMastered(t.topic_id)));
   }
   box.onclick = (e) => { if(e.target.dataset.close) closeModal(); };
   window.__modalRerender = () => openModal(id);
@@ -2489,7 +2459,7 @@ function bankQ(qid){
   if(!b || !b.idIndex || !Object.prototype.hasOwnProperty.call(b.idIndex, qid)) return null;
   return b.questions[b.idIndex[qid]] || null;
 }
-window.AnnaProgress = { markQuestion, getMark, percentFor, setMastered, goalFor, getOpen, submitOpen, withdrawOpen, confirmOpen, openList, hasPin, setPin, unlockParent, lockParent, onPageHidden, isParentUnlocked, resetPin, pinWaitSeconds, canResetProgress, submitMulti, revealUnanswered };
+window.AnnaProgress = { markQuestion, getMark, percentFor, goalFor, getOpen, submitOpen, withdrawOpen, confirmOpen, openList, hasPin, setPin, unlockParent, lockParent, onPageHidden, isParentUnlocked, resetPin, pinWaitSeconds, canResetProgress, submitMulti, revealUnanswered };
 window.bootGarden = bootGarden;
 </script>
 <!-- garden-practice-js:start -->
