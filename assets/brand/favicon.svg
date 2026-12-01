@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bloomastery"><title>Bloomastery</title><g transform="translate(0 0) scale(1)"><circle cx="256" cy="256" r="246" fill="#1D5B34"/><g>
+  <path d="M256 352 C256 300 254 262 256 214" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M250 300 C206 300 160 272 150 196 C210 192 248 232 250 300 Z" fill="#FFFFFF"/>
+  <path d="M244 290 C214 270 190 244 172 212" stroke="#1D5B34" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M262 300 C306 300 352 272 362 196 C302 192 264 232 262 300 Z" fill="#FFFFFF"/>
+  <path d="M268 290 C298 270 322 244 340 212" stroke="#1D5B34" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <g fill="#F2A516"><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(0 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(45 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(90 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(135 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(180 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(225 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(270 256 168)"/><ellipse cx="256" cy="129.56" rx="16.74" ry="24.8" transform="rotate(315 256 168)"/></g><circle cx="256" cy="168" r="18.6" fill="#E08E0B"/><circle cx="256" cy="168" r="12.4" fill="#F2A516"/>
+  <path d="M256 352 C222 322 176 312 126 318 L126 382 C176 376 222 384 256 404 C290 384 336 376 386 382 L386 318 C336 312 290 322 256 352 Z" fill="#FFFFFF"/>
+  <path d="M256 368 C222 340 178 332 136 336 M256 384 C222 358 178 350 136 354" stroke="#1D5B34" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M256 368 C290 340 334 332 376 336 M256 384 C290 358 334 350 376 354" stroke="#1D5B34" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M108 334 L108 396 C170 390 222 396 256 418 C290 396 342 390 404 396 L404 334" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <path d="M244 410 C250 422 262 422 268 410" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+</g></g></svg>
