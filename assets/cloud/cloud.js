@@ -346,6 +346,7 @@
   var DIR = new URL(".", me).href;                 // .../assets/cloud/
   var ROOT = new URL("../../", me).href;           // site root
   var AUTH_URL = ROOT + "auth.html";
+  function mailUrl(k) { return AUTH_URL + "?k=" + k; }   // email links say which email they came from (signup / magic / recovery); same host as the Site URL, so Supabase accepts it
   var START_HASH = location.hash, START_SEARCH = location.search;   // read before the auth library tidies the address bar
 
   function looksSecret(k) {
@@ -371,7 +372,7 @@
   /* ---------- small helpers ---------- */
   var P = SITE + ".cloud.";                         // own localStorage keys (never synced)
   var K_BASE = P + "base.v1", K_BIND = P + "bind.v1", K_BANNER = P + "banner.v1", K_PLOCK = P + "parentlock.v1";
-  var S_RELOAD = P + "reloaded", S_JUST = P + "justsynced";
+  var S_RELOAD = P + "reloaded", S_JUST = P + "justsynced", S_OPENIN = P + "openlogin";
   var LS = window.localStorage, SS = window.sessionStorage;
   var rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem, rawRemove = Storage.prototype.removeItem;
   function lsGet(k) { try { return rawGet.call(LS, k); } catch (e) { return null; } }
@@ -415,7 +416,7 @@
       "out.unsaved": "还有记录没上传（可能没联网）。现在退出，本机记录会留在这台设备上。仍要退出吗？", "out.done": "已退出。进度都在云端，下次登录就回来。",
       "pc.h": "家长确认", "pc.body": "「{label}」需要家长确认。请输入家长账号 {email} 的密码。", "pc.btn": "确认", "pc.pin": "改用家长 PIN", "pc.go": "继续", "pc.wrong": "密码不对。还可以试 {n} 次。", "pc.locked": "错太多次了，请 {m} 分钟后再试。",
       "del.h": "删除账号", "del.body": "会永久删除这个账号、所有孩子档案和云端进度，不能恢复。这台设备上的记录会保留。请输入密码，并在下面输入「删除」。", "del.word": "删除", "del.btn": "永久删除", "del.done": "账号和云端数据已删除。",
-      "rec.h": "设新密码", "rec.btn": "保存新密码", "rec.done": "新密码已保存，已经登录。",
+      "rec.h": "设新密码", "tok.h.signup": "确认邮箱", "tok.b.signup": "点下面的按钮，完成邮箱确认。", "tok.go.signup": "完成确认", "tok.h.magic": "用邮件登录", "tok.b.magic": "点下面的按钮登录。", "tok.go.magic": "登录", "tok.h.recovery": "重设密码", "tok.b.recovery": "点下面的按钮，然后设置新密码。", "tok.go.recovery": "继续", "used.h.signup": "邮箱可能已经确认好了", "used.b.signup": "这个确认链接已经用过了。有些邮箱 App 会先自动打开链接做安全检查，所以你点的时候会显示用过了，但邮箱通常已经确认好。请直接用邮箱和密码登录；如果提示邮箱还没确认，可以在注册页再发一封确认信。", "used.h.magic": "这个登录链接已经用过或过期了", "used.b.magic": "请回到网站再要一个登录链接，或者用密码登录。", "used.h.recovery": "重设密码的链接已经用过或过期了", "used.b.recovery": "请回到网站，在登录框点「忘记密码」再要一封邮件。", "used.go": "去登录", "rec.btn": "保存新密码", "rec.done": "新密码已保存，已经登录。",
       "cb.ok": "🎉 邮箱确认好了，已经登录！", "cb.bad": "这个链接已经用过或过期了。请回到网站重新登录，或者再发一次邮件。", "cb.wait": "正在确认…", "cb.home": "回到花园",
       "toast.loaded": "☁️ 已载入云端进度", "toast.newer": "另一台设备有新进度。", "toast.reload": "刷新", "toast.in": "登录成功", "toast.kid": "现在是「{nick}」在学习",
       "e.cred": "邮箱或密码不对。", "e.unconfirmed": "这个邮箱还没确认。请先去邮箱点确认链接。", "e.exists": "这个邮箱已经注册过了，请直接登录。", "e.weak": "密码太简单了，请至少 8 位，最好有字母和数字。",
@@ -448,7 +449,7 @@
       "out.unsaved": "Some records haven't been uploaded yet (maybe offline). If you log out now they stay on this device. Log out anyway?", "out.done": "Logged out. Your progress is in the cloud and comes back when you log in.",
       "pc.h": "Parent check", "pc.body": "\"{label}\" needs a parent. Enter the password of the parent account {email}.", "pc.btn": "Confirm", "pc.pin": "Use the parent PIN instead", "pc.go": "Continue", "pc.wrong": "Wrong password. {n} tries left.", "pc.locked": "Too many tries. Please wait {m} minutes.",
       "del.h": "Delete account", "del.body": "This permanently deletes the account, every child profile and all cloud progress. It can't be undone. Records on this device are kept. Enter your password and type DELETE below.", "del.word": "DELETE", "del.btn": "Delete forever", "del.done": "Account and cloud data deleted.",
-      "rec.h": "Set a new password", "rec.btn": "Save new password", "rec.done": "New password saved. You're logged in.",
+      "rec.h": "Set a new password", "tok.h.signup": "Confirm your email", "tok.b.signup": "Tap the button below to finish confirming your email.", "tok.go.signup": "Confirm", "tok.h.magic": "Log in by email", "tok.b.magic": "Tap the button below to log in.", "tok.go.magic": "Log in", "tok.h.recovery": "Reset your password", "tok.b.recovery": "Tap the button below, then choose a new password.", "tok.go.recovery": "Continue", "used.h.signup": "Your email is probably confirmed already", "used.b.signup": "This confirmation link was already used. Some email apps open links by themselves to check them for safety, so it shows as used when you tap it, but the email is usually confirmed. Please log in with your email and password; if it says the email isn't confirmed yet, you can send a new confirmation email from the sign-up screen.", "used.h.magic": "This login link was already used or has expired", "used.b.magic": "Go back to the site and ask for a new login link, or log in with your password.", "used.h.recovery": "This password reset link was already used or has expired", "used.b.recovery": "Go back to the site and tap Forgot password on the login screen to get a new email.", "used.go": "Go to login", "rec.btn": "Save new password", "rec.done": "New password saved. You're logged in.",
       "cb.ok": "🎉 Email confirmed. You're logged in!", "cb.bad": "This link was already used or has expired. Go back to the site and log in, or send the email again.", "cb.wait": "Checking…", "cb.home": "Back to the garden",
       "toast.loaded": "☁️ Cloud progress loaded", "toast.newer": "Another device has newer progress.", "toast.reload": "Refresh", "toast.in": "Logged in", "toast.kid": "{nick} is learning now",
       "e.cred": "Wrong email or password.", "e.unconfirmed": "This email isn't confirmed yet. Tap the link in the confirmation email first.", "e.exists": "This email already has an account. Please log in.", "e.weak": "That password is too weak. Use 8+ characters with letters and numbers.",
@@ -458,7 +459,7 @@
   };
   var THEME_TX = {
     treasure: {
-      zh: { "chip.out": "🔐 登录", "chip.in": "💎 {nick}", "chip.inNoKid": "💎 已登录", "title": "💰 小金库云端保险箱", "sub.in": "登录以后，换手机、换电脑，小金库和衣橱都还在。", "banner": "💰 登录后，换设备小金库和衣橱也不会丢。", "cb.home": "回到小树的页面" },
+      zh: { "chip.out": "🔐 登录", "chip.in": "💎 {nick}", "chip.inNoKid": "💎 已登录", "title": "💰 小金库云端保险箱", "sub.in": "登录以后，换手机、换电脑，小金库和衣橱都还在。", "banner": "💰 登录后，换设备小金库和衣橱也不会丢。", "cb.home": "回到学习页面" },
       en: { "chip.out": "🔐 Log in", "chip.in": "💎 {nick}", "chip.inNoKid": "💎 Signed in", "title": "💰 Treasury cloud safe", "sub.in": "Log in and your treasury and wardrobe follow you to any device.", "banner": "💰 Log in so your treasury and wardrobe never get lost.", "cb.home": "Back to the site" }
     }
   };
@@ -518,7 +519,7 @@
   }
   function injectCss() {
     if (document.querySelector("link[data-cloud-css]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201g"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201h"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
   }
   function makeClient() {
     if (typeof window.__CLOUD_CLIENT_FACTORY__ === "function") return window.__CLOUD_CLIENT_FACTORY__(SB_URL, SB_KEY);   // tests only
@@ -901,6 +902,8 @@
       case "pc-go": return "<h3>✅ " + esc(T("pc.h")) + "</h3><p class=\"cloud-note\">" + esc(a.label || "") + "</p>" + btn("pc-go", T("pc.go"), "primary") + "<div class=\"cloud-links\">" + link("pc-cancel", T("cancel")) + "</div>";
       case "del": var np = noPassword(u); return "<h3>" + esc(T("del.h")) + "</h3><p class=\"cloud-note\">" + esc(T(np ? "del.bodyG" : "del.body")) + "</p>" + (np ? "" : field("pw", T("pw"), "password", "current-password")) + field("word", "", "text", "off") +
         btn("del-ok", T("del.btn"), "danger") + "<div class=\"cloud-links\">" + link("go-acct", T("cancel")) + "</div>";
+      case "tok": return "<h3>" + esc(T("tok.h." + a.kind)) + "</h3><p class=\"cloud-note\">" + esc(T("tok.b." + a.kind)) + "</p>" + btn("tok-go", T("tok.go." + a.kind), "primary");
+      case "used": return "<h3>" + esc(T("used.h." + a.kind)) + "</h3><p class=\"cloud-note\">" + esc(T("used.b." + a.kind)) + "</p>" + btn("go-login", T("used.go"), "primary");
       case "rec": return "<h3>" + esc(T("rec.h")) + "</h3>" + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") + btn("rec-ok", T("rec.btn"), "primary");
       case "cb": return "<h3>" + esc(a.title || "") + "</h3>" + (a.text ? "<p class=\"cloud-note\">" + esc(a.text) + "</p>" : "") + (a.home ? "<a class=\"cloud-btn primary\" href=\"" + esc(returnUrl() || ROOT + "index.html") + "\">" + esc(T("cb.home")) + "</a>" : "");
     }
@@ -961,6 +964,20 @@
       closeSheet(); toast(T("pin.synced"));
     });
     if (act === "go-setpw") return openSheet("setpw");
+    if (act === "go-login") { try { SS.setItem(S_OPENIN, "1"); } catch (e) {} location.href = returnUrl() || ROOT + "index.html"; return; }
+    if (act === "tok-go") return run(async function () {   // the one-time token is used only here, on a real tap (mail apps' link checkers don't tap)
+      var a = viewArg || {}, vt = a.kind === "recovery" ? "recovery" : "email";
+      var r = await client.auth.verifyOtp({ token_hash: a.th, type: vt });
+      if (r.error || !r.data || !r.data.session) {
+        if (r.error && !/expired|invalid|otp|not found|403|already/i.test(String(r.error.code || "") + " " + String(r.error.message || ""))) throw r.error;
+        var s0 = await client.auth.getSession(); state.session = s0.data && s0.data.session;
+        if (state.session && a.kind !== "recovery") return landed(a.kind);
+        return openSheet("used", { kind: a.kind });
+      }
+      state.session = r.data.session;
+      if (a.kind === "recovery") return openSheet("rec");
+      landed(a.kind);
+    });
     if (act === "pin-g-later") { lsDel(K_PINPEND); closeSheet(); toast(T("pin.gLocal")); return; }
     if (act === "pin-g-go") return run(async function () {
       var pend = readPend(); if (!pend || !user() || pend.uid !== user().id) { closeSheet(); return; }
@@ -976,7 +993,7 @@
     if (act === "magic") return run(async function () {
       var em = val("email"); if (!validEmail(em)) throw F(T("e.email"));
       rememberReturn();
-      var r = await client.auth.signInWithOtp({ email: em, options: { emailRedirectTo: AUTH_URL, shouldCreateUser: true } });
+      var r = await client.auth.signInWithOtp({ email: em, options: { emailRedirectTo: mailUrl("magic"), shouldCreateUser: true } });
       if (r.error) throw r.error; say(T("ml.sent", { email: em }), true);
     });
     if (act === "consent-ok") return run(async function () {
@@ -1009,19 +1026,19 @@
       if (pw.length < 8) throw F(T("e.pwlen"));
       if (pw !== val("pw2")) throw F(T("e.pwsame"));
       if (!val("consent")) throw F(T("e.consent"));
-      var r = await client.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: AUTH_URL, data: { parent_consent_at: new Date().toISOString() } } });
+      var r = await client.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: mailUrl("signup"), data: { parent_consent_at: new Date().toISOString() } } });
       if (r.error) throw r.error;
       if (r.data && r.data.user && Array.isArray(r.data.user.identities) && r.data.user.identities.length === 0) throw F(T("e.exists"));   // Supabase hides existing accounts this way
       if (r.data && r.data.session) { state.session = r.data.session; state.ready = true; setChip(); closeSheet(); await afterSignIn(false); return; }   // projects without email confirmation
       openSheet("sent", { email: em });
     });
     if (act === "resend") return run(async function () {
-      var r = await client.auth.resend({ type: "signup", email: (viewArg && viewArg.email) || "", options: { emailRedirectTo: AUTH_URL } });
+      var r = await client.auth.resend({ type: "signup", email: (viewArg && viewArg.email) || "", options: { emailRedirectTo: mailUrl("signup") } });
       if (r.error) throw r.error; say(T("up.resent"), true);
     });
     if (act === "forgot") return run(async function () {
       var em = val("email"); if (!validEmail(em)) throw F(T("e.email"));
-      var r = await client.auth.resetPasswordForEmail(em, { redirectTo: AUTH_URL });
+      var r = await client.auth.resetPasswordForEmail(em, { redirectTo: mailUrl("recovery") });
       if (r.error) throw r.error; say(T("fp.sent"), true);
     });
     if (act === "addkid") return run(async function () {
@@ -1071,26 +1088,43 @@
   window.addEventListener("online", function () { syncNow(false); if (user() && state.student) pinSync(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden && pushTimer) { clearTimeout(pushTimer); firstDirtyAt = 0; syncNow(false); } });
 
+  function linkKind(k, type) { return k === "signup" || k === "magic" || k === "recovery" ? k : type === "recovery" ? "recovery" : type === "magiclink" ? "magic" : "signup"; }
+  function landed(kind) {   // signed in from an email link: back to the page that asked (same device), else a "done" card
+    var ret = returnUrl();
+    if (ret) { openSheet("cb", { title: T("cb.back") }); lsDel(K_RET); setTimeout(function () { location.replace(ret); }, 600); return; }
+    openSheet("cb", { title: T(kind === "signup" ? "cb.ok" : "cb.in"), home: true });
+  }
   async function startAuthPage() {
     var h = new URLSearchParams(START_HASH.slice(1)), q = new URLSearchParams(START_SEARCH);
-    var type = h.get("type") || q.get("type"), err = h.get("error_description") || q.get("error_description") || h.get("error") || q.get("error");
+    var get = function (k) { return h.get(k) || q.get(k); };
+    var type = get("type"), err = get("error_description") || get("error"), th = get("token_hash"), kind = linkKind(get("k"), type);
+    if (th) {   // new-style link (email template with {{ .TokenHash }}): wait for a tap before using the token
+      state.ready = true;
+      return openSheet("tok", { th: th, kind: type === "recovery" ? "recovery" : kind });
+    }
     openSheet("cb", { title: T("cb.wait") });
-    if (err) { var ec = h.get("error_code") || q.get("error_code") || ""; openSheet("cb", { title: /otp|expired|invalid/i.test(ec + " " + err) ? T("cb.bad") : T("cb.fail"), text: /otp|expired/i.test(ec) ? "" : err, home: true }); return; }
+    if (err) {
+      var ec = get("error_code") || "";
+      var s0 = null; try { s0 = (await client.auth.getSession()).data.session; } catch (e) {}
+      state.session = s0; state.ready = true;
+      if (s0 && kind !== "recovery") return openSheet("cb", { title: T("cb.in"), home: true });   // already signed in on this browser
+      if (/otp|expired|invalid|access_denied|used/i.test(ec + " " + err)) return openSheet("used", { kind: kind });   // e.g. a mail app's link checker opened the link first
+      openSheet("cb", { title: T("cb.fail"), text: err, home: true }); return;
+    }
     var recovery = type === "recovery";
     client.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY") recovery = true; });
     var r = await client.auth.getSession();
     state.session = r.data && r.data.session; state.ready = true;
-    if (!state.session) { openSheet("cb", { title: T("cb.bad"), home: true }); return; }
+    if (!state.session) { openSheet("used", { kind: kind }); return; }
     if (recovery) return openSheet("rec");
-    var ret = returnUrl();   // email link or Google opened on the device that asked for it: go straight back to that page
-    if (ret) { openSheet("cb", { title: T("cb.back") }); lsDel(K_RET); setTimeout(function () { location.replace(ret); }, 600); return; }
-    openSheet("cb", { title: T(type === "signup" ? "cb.ok" : "cb.in"), home: true });
+    landed(type === "signup" ? "signup" : "in");
   }
   async function start() {
     injectCss();
     if (!window.supabase && typeof window.__CLOUD_CLIENT_FACTORY__ !== "function") await loadScript(DIR + "supabase.js?v=2.119.2");
     client = makeClient();
     if (AUTH_PAGE) return startAuthPage();
+    if (/(^#|&)token_hash=/.test(START_HASH)) { location.replace(AUTH_URL + START_HASH); return; }   // a template link that fell back to the Site URL
     mount();
     if (C.MOUNT && C.MOUNT.watch) new MutationObserver(function () {   // pages that redraw their header (xiaoshu route()): put the chip back into the visible header
       var h = document.querySelector(C.MOUNT.selector);
@@ -1103,7 +1137,8 @@
     var just = null; try { just = SS.getItem(S_JUST); SS.removeItem(S_JUST); } catch (e) {}
     if (just === "1") toast(T("toast.loaded")); else if (just === "out") toast(T("out.done"));
     if (state.session && CP) dropBadPend(user());
-    if (state.session) await afterSignIn(true); else banner();
+    var openIn = null; try { openIn = SS.getItem(S_OPENIN); SS.removeItem(S_OPENIN); } catch (e) {}
+    if (state.session) await afterSignIn(true); else if (openIn) openSheet("in"); else banner();
   }
   function boot() { start().catch(function (e) { if (window.console) console.warn("cloud:", e && e.message || e); state.status = "offline"; setChip(); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

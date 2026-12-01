@@ -16,7 +16,7 @@
   const I = window.GardenI18n, DICT = window.GARDEN_I18N && window.GARDEN_I18N.dict;
   if (!I || !DICT) return;
   Object.assign(DICT.zh, {
-    "save.diag": "🌱 摸底测试", "dg.kicker": "摸底测试", "dg.title": "{name}的花园体检", "dg.lead": "选一个科目。每朵花出 2 道题：一道简单一些，一道难一些。做题时先不告诉你对错，做完再看报告。体检不会改变花朵的进度。",
+    "save.diag": "🌱 摸底测试", "dg.kicker": "摸底测试", "dg.title": "花园体检", "dg.lead": "选一个科目。每朵花出 2 道题：一道简单一些，一道难一些。做题时先不告诉你对错，做完再看报告。体检不会改变花朵的进度。",
     "dg.subj.meta": "{k} 朵花 · {n} 道题 · 大约 {m} 分钟", "dg.start": "开始", "dg.resume": "继续上次没做完的（{s}，做了 {a}/{n}）", "dg.discard": "不要上次没做完的了",
     "dg.hist": "以前的体检", "dg.hist.none": "还没有做过体检。", "dg.hist.row": "{d} · {s} · {p}%", "dg.hist.pending": "（{n} 题等家长批改）", "dg.overview": "所有科目一起看（每科最近一次）",
     "dg.q.of": "第 {i} 题，共 {n} 题", "dg.q.saved": "记下了 ✓ 做完再看对错", "dg.q.write": "这题由爸爸妈妈批改", "dg.q.skip": "跳过", "dg.q.finish": "交卷", "dg.q.pause": "← 先停一下（下次接着做）",
@@ -30,7 +30,7 @@
     "dg.r.ruleTag": "怎么选题：每朵花从题库里选 2 题。题库标了难度（简单 / 中等 / 难），先从最简单的一档里随机选简单题，最难的一档里随机选难题；没有标记差别时按分数、答题框数量、题目长度算难度分。只能自动批改的题不够时，加家长批改题。体检结果和练习进度分开保存，不会改变花朵。", "dg.ov.title": "所有科目一起看", "dg.ov.none": "还没有做过体检。", "dg.ov.row": "{s}：{p}%（{d}）"
   });
   Object.assign(DICT.en, {
-    "save.diag": "🌱 Check-up test", "dg.kicker": "Check-up test", "dg.title": "{name}'s garden check-up", "dg.lead": "Pick a subject. Every flower gets 2 questions: one easier, one harder. You won't see right or wrong while you work; the report comes at the end. The check-up doesn't change any flower.",
+    "save.diag": "🌱 Check-up test", "dg.kicker": "Check-up test", "dg.title": "Garden check-up", "dg.lead": "Pick a subject. Every flower gets 2 questions: one easier, one harder. You won't see right or wrong while you work; the report comes at the end. The check-up doesn't change any flower.",
     "dg.subj.meta": "{k} flowers · {n} questions · about {m} min", "dg.start": "Start", "dg.resume": "Carry on with the unfinished test ({s}, {a}/{n} done)", "dg.discard": "Drop the unfinished test",
     "dg.hist": "Past check-ups", "dg.hist.none": "No check-ups yet.", "dg.hist.row": "{d} · {s} · {p}%", "dg.hist.pending": " ({n} waiting for a parent)", "dg.overview": "All subjects together (latest of each)",
     "dg.q.of": "Question {i} of {n}", "dg.q.saved": "Saved ✓ Results at the end", "dg.q.write": "Mum or Dad marks this one", "dg.q.skip": "Skip", "dg.q.finish": "Hand in", "dg.q.pause": "← Pause (carry on later)",
