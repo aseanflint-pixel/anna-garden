@@ -11,3 +11,9 @@
   .brand-logo .brand-mark{display:block;height:34px;width:34px}
 }
 .legal-mark{display:inline-block;width:28px;height:28px;vertical-align:-7px;margin-right:2px}
+/* Footer line with the site name and legal links (static HTML, so it is readable before any script runs). */
+.page-foot .brand-foot{flex:1 1 100%}
+.brand-foot .l-en{display:none}
+html[lang=en] .brand-foot .l-en{display:inline}
+html[lang=en] .brand-foot .l-zh{display:none}
+.legal-foot{text-align:center;margin:14px 0 0;font-size:.85rem;color:#3d2a14;font-weight:700}

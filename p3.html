@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>知识花园 · 三年级</title>
+<title>Bloomastery · 知识花园 · 三年级</title>
 <!-- brand-logo:start (Bloomastery logo B; files in assets/brand/) -->
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bloomastery">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/brand/brand.css?v=20261202b">
+<link rel="stylesheet" href="assets/brand/brand.css?v=20261202c">
 <!-- brand-logo:end -->
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -224,7 +224,7 @@ body.modal-open{overflow:hidden}
 </head>
 <body>
   <div class="save-bar" id="save-bar">
-    <span class="brand-logo"><img class="brand-full" src="assets/brand/bloomastery-logo-compact-dark.svg" alt="Bloomastery" width="153" height="34"><img class="brand-mark" src="assets/brand/bloomastery-mark-dark.svg" alt="Bloomastery" width="34" height="34"></span>
+    <span class="brand-logo"><img class="brand-full" src="assets/brand/bloomastery-logo-compact-dark.svg" alt="Bloomastery" width="153" height="34"><img class="brand-mark" src="assets/brand/bloomastery-mark-dark.svg" alt="Bloomastery" width="34" height="34"><span class="sr-only">Bloomastery</span></span>
     <div class="lang-slot" data-lang-slot="1"></div>
     <button type="button" class="primary" id="btn-save" data-i18n="save.save"></button>
     <button type="button" id="btn-diag" data-i18n="save.diag"></button>
@@ -253,6 +253,7 @@ body.modal-open{overflow:hidden}
   <footer class="page-foot">
     <span data-i18n="foot.syllabus"></span>
     <span data-i18n="foot.saved"></span>
+  <span class="brand-foot">© 2026 Bloomastery · <a href="privacy.html"><span class="l-zh">隐私声明</span><span class="l-en">Privacy</span></a> · <a href="terms.html"><span class="l-zh">使用条款</span><span class="l-en">Terms</span></a></span>
   </footer>
   <div id="modal" hidden></div>
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
@@ -2899,7 +2900,7 @@ function render(){
   updateParentBadge();
   updateSavedLabel();
   $("#page-title").textContent = T("page.title");
-  document.title = T("page.title");
+  document.title = "Bloomastery · " + T("page.title");
   $("#grade-line").textContent = T("page.grade3");
   renderTabs();
   const s = DATA.subjects.find(x => x.subject_id===current);
