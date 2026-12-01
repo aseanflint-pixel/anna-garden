@@ -200,6 +200,10 @@ body.modal-open{overflow:hidden}
   <link rel="stylesheet" href="assets/lessons.css?v=20261127b">
   <script src="assets/i18n.js?v=fb8f428e"></script>
 <!-- garden-practice-css:end -->
+<!-- cloud-login:start (cloud login hooks; see assets/cloud/README.md) -->
+<script src="assets/cloud/cloud-config.js?v=20261130a"></script>
+<script src="assets/cloud/cloud.js?v=20261130a"></script>
+<!-- cloud-login:end -->
 </head>
 <body>
   <div class="save-bar" id="save-bar">
@@ -2929,8 +2933,10 @@ function resetProgress(){
 /* Ask for the parent PIN before a destructive action (重置进度 / 导入进度). A fresh PIN entry is required every time. */
 function requireResetGate(label, then){
   revokeReset(); lockParent();
-  if(!window.withParentPin) return;   // fail closed: no PIN screen, no reset
-  window.withParentPin(function(){ if(canResetProgress()) then(); }, label, { reset:true });
+  const pinGate = () => { if(!window.withParentPin) return; window.withParentPin(function(){ if(canResetProgress()) then(); }, label, { reset:true }); };   // fail closed: no PIN screen, no reset
+  /* cloud login on and signed in: the parent account password confirms instead of the PIN; "use the PIN" falls back to the PIN screen */
+  if(window.CloudAuth && CloudAuth.signedIn()){ CloudAuth.confirmParent(T(label), { tap: label === "save.import" }).then(r => { if(r === "ok"){ grantReset(); if(canResetProgress()) then(); } else if(r === "pin") pinGate(); }); return; }
+  pinGate();
 }
 function exportProgress(){
   writeStore({ toast:false });
@@ -3035,7 +3041,7 @@ function writeLock(fails, until){ try{ localStorage.setItem(LOCK_KEY, JSON.strin
    to the registered address, replacing the typed 我是家长 recovery. Nothing else needs to change: every reset/import path asks only this function. */
 let resetGrantUntil = 0, pickerUntil = 0;
 function canResetProgress(){
-  return hasPin() && Date.now() < resetGrantUntil;   // set only by a correct PIN (or by choosing the very first PIN), never by 我是家长
+  return (hasPin() || !!(window.CloudAuth && CloudAuth.signedIn())) && Date.now() < resetGrantUntil;   /* cloud login: the parent account password grants it too (cloud.js) */   // set only by a correct PIN (or by choosing the very first PIN), never by 我是家长
 }
 function grantReset(){ resetGrantUntil = Date.now() + 3 * 60 * 1000; }
 function revokeReset(){ resetGrantUntil = 0; pickerUntil = 0; }

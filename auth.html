@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>账号 · Account</title>
+<style>
+html,body{margin:0;min-height:100dvh}
+body{font-family:"Nunito","Quicksand","Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;background:linear-gradient(180deg,#bfe3f0,#d8efd0 60%,#c7e3b0);padding:12px 12px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+.off{max-width:420px;margin:12vh auto 0;padding:22px;border-radius:22px;background:#fffef6;text-align:center;line-height:1.6;color:#3d2a14}
+.off a{color:inherit;font-weight:800}
+</style>
+<script>/* email-link landing page (confirm sign-up / reset password). Language follows the site's own choice. */
+window.CLOUD_AUTH_PAGE = true;
+try { if (localStorage.getItem("anna-garden.lang.v1") === "en") document.documentElement.lang = "en"; } catch (e) {}
+</script>
+<script src="assets/cloud/cloud-config.js?v=20261130a"></script>
+<script src="assets/cloud/cloud.js?v=20261130a"></script>
+</head>
+<body>
+<div id="cloud-auth-root"></div>
+<script>
+if (!window.CloudAuth || !window.CloudAuth.enabled) {
+  var en = document.documentElement.lang === "en";
+  document.getElementById("cloud-auth-root").innerHTML = '<div class="off">' + (en ? "Login isn't switched on yet. Progress is saved on this device." : "登录功能还没开通，进度先保存在这台设备上。") +
+    '<br><br><a href="index.html">' + (en ? "Back" : "返回") + '</a></div>';
+}
+</script>
+</body>
+</html>
