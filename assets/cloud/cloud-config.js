@@ -7,5 +7,6 @@ window.CLOUD_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_7OSpuOMdX2M-z62rU2KBdg_CeKkyqbZ",
   SITE: "anna-garden",
   THEME: "garden",
+  LEGAL_LINKS: true,   /* privacy.html + terms.html exist at the site root: link them from the login sheets */
   MOUNT: { selector: "#save-bar", before: "#last-saved" }
 };

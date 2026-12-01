@@ -86,7 +86,22 @@
     }
     rec.hash = pbkdf2Sync(pin, salt, ITER); return Promise.resolve(rec);
   }
-  return { ITER: ITER, MIN_ITER: MIN_ITER, make: make, verify: verify, isRecord: isRecord, pbkdf2Sync: pbkdf2Sync };
+  /* Google-only accounts: may a PIN reset that waited for a fresh Google sign-in go to the cloud?
+     pend = { uid, before:<last_sign_in_at seen at the reset>, started:<ms when the parent tapped "verify with Google"> }; u = the user as the server
+     reports it now (or { id } only, for the quick check before asking the server). Answers "ok", "wrong" (another account), "late" (more than
+     REAUTH_MIN minutes since the tap), "stale" (no new sign-in inside the window) or "none" (nothing waiting). */
+  var REAUTH_MIN = 10, SKEW = 120000;
+  function reauthVerdict(pend, u, now, idOnly) {
+    if (!pend || !pend.started || !pend.uid) return "none";
+    if (!u || u.id !== pend.uid) return "wrong";
+    var win = REAUTH_MIN * 60000;
+    if (!(now - pend.started <= win) || now < pend.started - SKEW) return "late";
+    if (idOnly) return "ok";
+    var at = Date.parse(u.last_sign_in_at || ""), was = Date.parse(pend.before || "") || 0;
+    if (!(at > was) || at < pend.started - SKEW || at > now + SKEW || now - at > win) return "stale";
+    return "ok";
+  }
+  return { ITER: ITER, MIN_ITER: MIN_ITER, REAUTH_MIN: REAUTH_MIN, make: make, verify: verify, isRecord: isRecord, pbkdf2Sync: pbkdf2Sync, reauthVerdict: reauthVerdict };
 });
 
 /* cloud-merge.js — pure helpers for cloud progress sync (no network, no DOM).
@@ -385,6 +400,7 @@
       "pc.nopw": "用 Google 或邮件链接登录、还没设过密码的，请用家长 PIN，或者在「我的账号」里设一个密码。", "acct.setpw": "设置或修改密码", "acct.pwdone": "新密码已保存。", "acct.multi": "可以在多台设备上同时登录同一个账号。",
       "del.bodyG": "会永久删除这个账号、所有孩子档案和云端进度，不能恢复。这台设备上的记录会保留。请在下面输入「删除」。", "cb.in": "✅ 已经登录！", "cb.fail": "登录没有完成。可以回到网站再试一次。", "cb.back": "正在回到网站…",
       "pin.upH": "同步家长 PIN", "pin.upBody": "这台设备设过家长 PIN，账号里还没有。输入这个 PIN 确认后，它会成为账号的家长 PIN，在所有登录这个账号的设备和两个学习网站上通用。", "pin.upBtn": "确认并同步", "pin.later": "以后再说", "pin.label": "家长 PIN（4 位数字）", "pin.wrong": "PIN 不对。还可以试 {n} 次。", "pin.wait": "错太多次了，请 {m} 分钟后再试。", "pin.synced": "家长 PIN 已同步到账号", "pin.loaded": "已载入账号的家长 PIN", "pin.syncLabel": "把新的家长 PIN 同步到账号", "pin.localOnly": "没有确认账号密码：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。",
+      "legal.privacy": "隐私声明", "legal.terms": "使用条款", "pin.gH": "用 Google 确认家长身份", "pin.gBody": "新的家长 PIN 现在只在这台设备上有效。要让它在所有设备上通用，请用家长的 Google 账号（{email}）重新验证一次，并在 {m} 分钟内完成。", "pin.gBtn": "用 Google 验证", "pin.gLater": "先只用在这台设备", "pin.gLocal": "没有用 Google 验证：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。", "pin.gWrong": "验证用的不是原来的家长账号，新 PIN 没有同步。", "pin.gLate": "Google 验证超过 {m} 分钟，新 PIN 没有同步。请在「我是家长」里再重设一次。", "pin.gStale": "没有完成新的 Google 验证，新 PIN 没有同步。请在「我是家长」里再重设一次。",
       "e.mailfail": "确认邮件没有发出去。请稍后再试；如果一直这样，请联系网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
       "up.h": "用邮箱注册", "up.btn": "注册", "up.toIn": "已经有账号？去登录",
       "up.consent": "我是孩子的家长或监护人。这里只保存学习进度和孩子的小名，不用填真名。",
@@ -417,6 +433,7 @@
       "pc.nopw": "Logged in with Google or an email link and never set a password? Use the parent PIN, or set a password under My account.", "acct.setpw": "Set or change password", "acct.pwdone": "New password saved.", "acct.multi": "You can be logged in on several devices at the same time.",
       "del.bodyG": "This permanently deletes the account, every child profile and all cloud progress. It can't be undone. Records on this device are kept. Type DELETE below.", "cb.in": "✅ You're logged in!", "cb.fail": "Login didn't finish. Go back to the site and try again.", "cb.back": "Going back to the site…",
       "pin.upH": "Sync the parent PIN", "pin.upBody": "This device has a parent PIN and the account has none yet. Enter it to confirm; it then becomes the account's parent PIN on every device logged in to this account and on both learning sites.", "pin.upBtn": "Confirm and sync", "pin.later": "Not now", "pin.label": "Parent PIN (4 digits)", "pin.wrong": "Wrong PIN. {n} tries left.", "pin.wait": "Too many tries. Please wait {m} minutes.", "pin.synced": "Parent PIN synced to the account", "pin.loaded": "The account's parent PIN is now on this device", "pin.syncLabel": "Sync the new parent PIN to the account", "pin.localOnly": "Account password not confirmed: the new PIN only works on this device and is replaced by the account's PIN next time.",
+      "legal.privacy": "Privacy notice", "legal.terms": "Terms of use", "pin.gH": "Confirm with Google", "pin.gBody": "The new parent PIN only works on this device for now. To use it on every device, sign in again with the parent's Google account ({email}) within {m} minutes.", "pin.gBtn": "Verify with Google", "pin.gLater": "Use it on this device only", "pin.gLocal": "Not verified with Google: the new PIN only works on this device and is replaced by the account's PIN next time.", "pin.gWrong": "That was not the same parent account, so the new PIN was not synced.", "pin.gLate": "The Google check took longer than {m} minutes, so the new PIN was not synced. Please reset it again under I'm the parent.", "pin.gStale": "No new Google sign-in was completed, so the new PIN was not synced. Please reset it again under I'm the parent.",
       "e.mailfail": "The confirmation email could not be sent. Please try again later; if it keeps happening, contact the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
       "up.h": "Sign up with email", "up.btn": "Sign up", "up.toIn": "Have an account? Log in",
       "up.consent": "I am the child's parent or guardian. Only learning progress and a nickname are saved; no real names.",
@@ -501,7 +518,7 @@
   }
   function injectCss() {
     if (document.querySelector("link[data-cloud-css]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201p"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201g"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
   }
   function makeClient() {
     if (typeof window.__CLOUD_CLIENT_FACTORY__ === "function") return window.__CLOUD_CLIENT_FACTORY__(SB_URL, SB_KEY);   // tests only
@@ -615,6 +632,11 @@
   }
   function consented(u) { return !!(u && u.user_metadata && u.user_metadata.parent_consent_at); }
   function noPassword(u) { var p = u && u.app_metadata && u.app_metadata.providers; return !!(p && p.length && p.indexOf("email") < 0); }
+  /* links to privacy.html / terms.html at the site root, only where the site config says the pages exist (anna-garden, Lu t142u) */
+  function legalLinks() {
+    if (!C.LEGAL_LINKS || ["in", "up", "consent", "account", "ml"].indexOf(view) < 0) return "";
+    return "<p class=\"cloud-legal\"><a href=\"" + esc(ROOT + "privacy.html") + "\" target=\"_blank\" rel=\"noopener\">" + esc(T("legal.privacy")) + "</a> · <a href=\"" + esc(ROOT + "terms.html") + "\" target=\"_blank\" rel=\"noopener\">" + esc(T("legal.terms")) + "</a></p>";
+  }
   function googleBlock() { return googleOn ? btn("google", T("g.btn"), "google") + "<div class=\"cloud-or\"><span>" + esc(T("or")) + "</span></div>" : ""; }
 
   /* ---------- account flow ---------- */
@@ -728,10 +750,31 @@
     if (r.error) { if (window.console) console.warn("cloud pin:", r.error.message); return false; }
     state.cloudPin = data; return true;
   }
+  /* Google-only accounts (no password): a 我是家长 reset is kept here, NOT in the site's PIN slot as an account record, until the parent signs in
+     with Google again. On the way back the server copy of the user must be the same id, with a sign-in newer than before the reset, inside REAUTH_MIN. */
+  var K_PINPEND = P + "pinpending.v1", REAUTH_MIN = (CP && CP.REAUTH_MIN) || 10;
+  function readPend() { var x = jget(K_PINPEND); return x && x.uid && CP && CP.isRecord(x.rec) ? x : null; }
+  function verdictToast(v) { lsDel(K_PINPEND); if (v === "wrong") toast(T("pin.gWrong")); else if (v === "late") toast(T("pin.gLate", { m: REAUTH_MIN })); else if (v === "stale") toast(T("pin.gStale")); }
+  function dropBadPend(u) {   // at page start: another account or too late needs no server call
+    var pend = readPend(); if (!pend || !pend.started) return;
+    var v = CP.reauthVerdict(pend, u, Date.now(), true); if (v !== "ok") verdictToast(v);
+  }
+  async function checkReauth(u) {
+    var pend = readPend(); if (!pend || !pend.started) return false;
+    var v = CP.reauthVerdict(pend, u, Date.now(), true); if (v !== "ok") { verdictToast(v); return false; }
+    var g = await client.auth.getUser(); if (g.error || !g.data || !g.data.user) return "wait";   // offline: try again later (the window still applies)
+    v = CP.reauthVerdict(pend, g.data.user, Date.now(), false);
+    if (v !== "ok") { verdictToast(v); return false; }
+    lsDel(K_PINPEND); writeLocalPin(pend.rec);
+    return true;
+  }
   var pinBusy = null;
   function pinSync() { if (!pinBusy) pinBusy = doPinSync().catch(function (e) { if (window.console) console.warn("cloud pin:", e && e.message || e); }).then(function () { pinBusy = null; }); return pinBusy; }
   async function doPinSync() {
     var u = user(); if (!u || !CP || !localPinKey()) return;
+    var re = await checkReauth(u);
+    if (re === "wait") return;   // keep the pending PIN and this device's PIN as they are until the server can be asked
+    if (re === true) { if (!state.students.length) { try { await loadStudents(); } catch (e) {} } if (await pushPin(readLocalPin())) toast(T("pin.synced")); state.pinChecked = true; return; }
     var r = await client.from(T_STATE).select("student_id,data").eq("site", PIN_SITE).eq("storage_key", PIN_KEYNAME);
     if (r.error) return;   // offline: the record cached on this device keeps working
     var cloud = null; (r.data || []).forEach(function (x) { if (CP.isRecord(x.data) && (!cloud || newer(x.data, cloud))) cloud = x.data; });
@@ -754,7 +797,11 @@
   API.pinSaved = function (pin, via) {
     if (!API.signedIn() || !CP) return;
     (async function () {
-      if (via === "phrase" && !noPassword(user())) {   // 我是家长 is printed on the page, so a phrase reset only reaches the account after the account password
+      if (via === "phrase" && noPassword(user())) {   // no password to ask for: the new PIN waits on this device until a fresh Google sign-in (see checkReauth)
+        var u0 = user(), pend = { uid: u0.id, rec: await CP.make(pin, u0.id), before: u0.last_sign_in_at || "", t: Date.now(), started: 0 };
+        lsSet(K_PINPEND, JSON.stringify(pend)); openSheet("pin-g"); return;
+      }
+      if (via === "phrase") {   // 我是家长 is printed on the page, so a phrase reset only reaches the account after the account password
         var ok = await API.confirmParent(T("pin.syncLabel"), { noPin: true });
         if (ok !== "ok") { toast(T("pin.localOnly")); return; }
       }
@@ -832,6 +879,8 @@
         "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("consent-ok", T("cs.btn"), "primary") + "<div class=\"cloud-links\">" + link("consent-no", T("cs.no")) + "</div>";
       case "pin-up": return "<h3>" + esc(T("pin.upH")) + "</h3><p class=\"cloud-note\">" + esc(T("pin.upBody")) + "</p>" + field("pin", T("pin.label"), "password", "off", " inputmode=\"numeric\" maxlength=\"4\" pattern=\"[0-9]*\"") +
         btn("pin-up-ok", T("pin.upBtn"), "primary") + "<div class=\"cloud-links\">" + link("pin-later", T("pin.later")) + "</div>";
+      case "pin-g": return "<h3>" + esc(T("pin.gH")) + "</h3><p class=\"cloud-note\">" + esc(T("pin.gBody", { email: u ? u.email : "", m: REAUTH_MIN })) + "</p>" +
+        btn("pin-g-go", T("pin.gBtn"), "primary") + "<div class=\"cloud-links\">" + link("pin-g-later", T("pin.gLater")) + "</div>";
       case "setpw": return "<h3>" + esc(T("acct.setpw")) + "</h3>" + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") + btn("setpw-ok", T("rec.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-acct", T("cancel")) + "</div>";
       case "up": return "<h3>" + esc(T("up.h")) + "</h3>" + googleBlock() + field("email", T("email"), "email", "email") + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") +
         "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("signup", T("up.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("up.toIn")) + "</div>";
@@ -863,7 +912,7 @@
     var card = "<div class=\"cloud-card\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + esc(T("title")) + "\">" +
       (AUTH_PAGE ? "" : "<button type=\"button\" class=\"cloud-x\" data-act=\"close\" aria-label=\"" + esc(T("close")) + "\">×</button>") +
       "<div class=\"cloud-head\">" + esc(T("title")) + "</div><div class=\"cloud-body\">" + body() +
-      (msg ? "<p class=\"cloud-msg" + (msgOk ? " ok" : "") + "\" role=\"alert\">" + esc(msg) + "</p>" : "") + "</div></div>";
+      (msg ? "<p class=\"cloud-msg" + (msgOk ? " ok" : "") + "\" role=\"alert\">" + esc(msg) + "</p>" : "") + legalLinks() + "</div></div>";
     sheet.innerHTML = (AUTH_PAGE ? "" : "<div class=\"cloud-backdrop\" data-act=\"close\"></div>") + card;
     sheet.querySelectorAll("input[name]").forEach(function (i) { if (keep[i.name] !== undefined) { if (i.type === "checkbox") i.checked = keep[i.name]; else i.value = keep[i.name]; } });
     if (focusedView !== view) { focusedView = view; var f = sheet.querySelector("input:not([type=checkbox])"); if (f && !f.value && !AUTH_PAGE) setTimeout(function () { if (document.activeElement === document.body || !document.activeElement) try { f.focus({ preventScroll: true }); } catch (e) {} }, 40); }
@@ -886,7 +935,7 @@
   function say(m, ok) { msg = m || ""; msgOk = !!ok; renderSheet(); }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
   async function run(fn) { if (busy) return; busy = true; renderSheet(); try { await fn(); } catch (e) { msg = errText(e); msgOk = false; } busy = false; if (sheet && !sheet.hidden) renderSheet(); }
-  function doClose() { if (view === "parent" || view === "pc-go") return finishParent("cancel"); if (view === "merge" || view === "consent") return; closeSheet(); }
+  function doClose() { if (view === "pin-g") { lsDel(K_PINPEND); closeSheet(); toast(T("pin.gLocal")); return; } if (view === "parent" || view === "pc-go") return finishParent("cancel"); if (view === "merge" || view === "consent") return; closeSheet(); }
   function onSheetClick(e) {
     var eye = e.target.closest && e.target.closest("[data-eye]");
     if (eye) { var i = sheet.querySelector("[name=\"" + eye.dataset.eye + "\"]"); var show = i.type === "password"; i.type = show ? "text" : "password"; eye.textContent = T(show ? "hide" : "show"); return; }
@@ -912,6 +961,13 @@
       closeSheet(); toast(T("pin.synced"));
     });
     if (act === "go-setpw") return openSheet("setpw");
+    if (act === "pin-g-later") { lsDel(K_PINPEND); closeSheet(); toast(T("pin.gLocal")); return; }
+    if (act === "pin-g-go") return run(async function () {
+      var pend = readPend(); if (!pend || !user() || pend.uid !== user().id) { closeSheet(); return; }
+      pend.started = Date.now(); lsSet(K_PINPEND, JSON.stringify(pend)); rememberReturn();
+      var r = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: AUTH_URL, queryParams: { prompt: "select_account" } } });
+      if (r.error) { lsDel(K_PINPEND); throw r.error; }
+    });
     if (act === "google") return run(async function () {
       rememberReturn();
       var r = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: AUTH_URL, queryParams: { prompt: "select_account" } } });
@@ -1046,6 +1102,7 @@
     setChip();
     var just = null; try { just = SS.getItem(S_JUST); SS.removeItem(S_JUST); } catch (e) {}
     if (just === "1") toast(T("toast.loaded")); else if (just === "out") toast(T("out.done"));
+    if (state.session && CP) dropBadPend(user());
     if (state.session) await afterSignIn(true); else banner();
   }
   function boot() { start().catch(function (e) { if (window.console) console.warn("cloud:", e && e.message || e); state.status = "offline"; setChip(); }); }
