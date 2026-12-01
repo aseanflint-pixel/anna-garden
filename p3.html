@@ -201,8 +201,8 @@ body.modal-open{overflow:hidden}
   <script src="assets/i18n.js?v=fb8f428e"></script>
 <!-- garden-practice-css:end -->
 <!-- cloud-login:start (cloud login hooks; see assets/cloud/README.md) -->
-<script src="assets/cloud/cloud-config.js?v=20261130a"></script>
-<script src="assets/cloud/cloud.js?v=20261130a"></script>
+<script src="assets/cloud/cloud-config.js?v=20261201p"></script>
+<script src="assets/cloud/cloud.js?v=20261201p"></script>
 <!-- cloud-login:end -->
 </head>
 <body>
@@ -3115,6 +3115,7 @@ function setPin(pin, again){
   if(String(pin) !== String(again)) return { ok:false, why:"mismatch" };
   const first = !hasPin();
   if(!savePin(String(pin))) return { ok:false, why:"storage" };
+  if(window.CloudAuth && CloudAuth.pinSaved) CloudAuth.pinSaved(String(pin), "set");   /* logged in: the account PIN follows (cloud.js) */
   if(first) grantReset();   // no PIN existed, so nobody else's PIN is being bypassed
   return { ok:true };
 }
@@ -3123,7 +3124,7 @@ function unlockParent(pin){
   const rec = readParent();
   if(!rec) return { ok:false, why:"nopin" };
   if(pinWaitSeconds() > 0) return { ok:false, why:"wait", wait:pinWaitSeconds() };
-  if(validPin(pin) && pinHash(String(pin), rec.salt) === rec.hash){ parentUnlocked = true; writeLock(0, 0); grantReset(); return { ok:true }; }
+  if(validPin(pin) && (rec.v === 2 && window.CloudPin ? CloudPin.verify(String(pin), rec) : pinHash(String(pin), rec.salt) === rec.hash)){ parentUnlocked = true; writeLock(0, 0); grantReset(); if(window.CloudAuth && CloudAuth.pinVerified) CloudAuth.pinVerified(String(pin)); return { ok:true }; }   /* v2 = account PIN record (cloud.js) */
   const fails = readLock().fails + 1;
   if(fails >= PIN_MAX_FAILS){ writeLock(0, Date.now() + PIN_LOCK_MS); return { ok:false, why:"wait", wait:PIN_LOCK_MS / 1000 }; }
   writeLock(fails, 0);
@@ -3135,7 +3136,9 @@ function resetPin(phrase, pin, again){
   if(!validPin(pin)) return { ok:false, why:"format" };
   if(String(pin) !== String(again)) return { ok:false, why:"mismatch" };
   revokeReset();   // 我是家长 can only change the PIN: it never opens the reset gate and never touches progress
-  return savePin(String(pin)) ? { ok:true } : { ok:false, why:"storage" };
+  if(!savePin(String(pin))) return { ok:false, why:"storage" };
+  if(window.CloudAuth && CloudAuth.pinSaved) CloudAuth.pinSaved(String(pin), "phrase");   /* logged in: reaches the account only after the account password */
+  return { ok:true };
 }
 function bankQ(qid){
   const b = window.PRACTICE_BANK;
@@ -3144,6 +3147,7 @@ function bankQ(qid){
 }
 window.AnnaProgress = { markQuestion, getMark, percentFor, goalFor, getOpen, submitOpen, withdrawOpen, confirmOpen, openList, hasPin, setPin, unlockParent, lockParent, onPageHidden, isParentUnlocked, resetPin, pinWaitSeconds, canResetProgress, submitMulti, revealUnanswered };
 window.bootGarden = bootGarden;
+window.CloudSitePin = { key: PARENT_KEY, verify: function(pin){ const r = unlockParent(pin); if(r.ok){ lockParent(); revokeReset(); } return r; } };   /* cloud.js: confirm this device's PIN before it becomes the account PIN */
 </script>
 <!-- garden-practice-js:start -->
   <script>window.GARDEN_DIAG_KEY = "anna-garden.p3.diag.v1";</script>

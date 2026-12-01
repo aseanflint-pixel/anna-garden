@@ -1,4 +1,94 @@
-/* cloud.js — built from cloud-merge.js + cloud-main.js (2026-12-01) */
+/* cloud.js — built from cloud-pin.js + cloud-merge.js + cloud-main.js (2026-12-01) */
+/* cloud-pin.js — parent PIN hashing shared by both sites (PBKDF2-HMAC-SHA256, random 16-byte salt).
+   Record: { v:2, alg:"pbkdf2-sha256", it:<iterations>, salt:<hex>, hash:<hex 32 bytes>, setAt:<ISO>, uid:<account id or null> }
+   make(pin) uses WebCrypto (async). verify(pin, rec) is synchronous (pure JS, same maths) because the sites' PIN screens are synchronous;
+   it also works offline. Only this hash is ever stored (on the device and in the cloud), never the PIN. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api; else root.CloudPin = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  var ITER = 150000, MIN_ITER = 100000;
+  var K = new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+    0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,
+    0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,
+    0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,
+    0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  var W = new Int32Array(64);
+  // one SHA-256 compression of the 16 words in m (Int32Array) into state s (Int32Array(8))
+  function compress(s, m) {
+    var i, a = s[0], b = s[1], c = s[2], d = s[3], e = s[4], f = s[5], g = s[6], h = s[7], t1, t2, x, y;
+    for (i = 0; i < 16; i++) W[i] = m[i];
+    for (i = 16; i < 64; i++) { x = W[i - 15]; y = W[i - 2];
+      W[i] = (((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3)) + W[i - 7] + (((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10)) + W[i - 16] | 0; }
+    for (i = 0; i < 64; i++) {
+      t1 = h + (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) + ((e & f) ^ (~e & g)) + K[i] + W[i] | 0;
+      t2 = (((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) + ((a & b) ^ (a & c) ^ (b & c)) | 0;
+      h = g; g = f; f = e; e = d + t1 | 0; d = c; c = b; b = a; a = t1 + t2 | 0;
+    }
+    s[0] = s[0] + a | 0; s[1] = s[1] + b | 0; s[2] = s[2] + c | 0; s[3] = s[3] + d | 0; s[4] = s[4] + e | 0; s[5] = s[5] + f | 0; s[6] = s[6] + g | 0; s[7] = s[7] + h | 0;
+  }
+  var IV = [0x6a09e667, 0xbb67ae85 | 0, 0x3c6ef372, 0xa54ff53a | 0, 0x510e527f, 0x9b05688c | 0, 0x1f83d9ab, 0x5be0cd19];
+  function sha256Bytes(bytes, prefixState, prefixLen) {   // bytes after an optional already-compressed 64-byte prefix
+    var s = new Int32Array(prefixState || IV), total = (prefixLen || 0) + bytes.length, n = bytes.length + 9, padLen = Math.ceil(n / 64) * 64;
+    var buf = new Uint8Array(padLen); buf.set(bytes); buf[bytes.length] = 0x80;
+    var bits = total * 8; buf[padLen - 4] = (bits >>> 24) & 255; buf[padLen - 3] = (bits >>> 16) & 255; buf[padLen - 2] = (bits >>> 8) & 255; buf[padLen - 1] = bits & 255;
+    buf[padLen - 5] = Math.floor(bits / 4294967296) & 255;
+    var m = new Int32Array(16);
+    for (var off = 0; off < padLen; off += 64) { for (var i = 0; i < 16; i++) m[i] = (buf[off + 4 * i] << 24) | (buf[off + 4 * i + 1] << 16) | (buf[off + 4 * i + 2] << 8) | buf[off + 4 * i + 3]; compress(s, m); }
+    return s;
+  }
+  function wordsToBytes(s) { var out = new Uint8Array(32); for (var i = 0; i < 8; i++) { out[4 * i] = s[i] >>> 24; out[4 * i + 1] = (s[i] >>> 16) & 255; out[4 * i + 2] = (s[i] >>> 8) & 255; out[4 * i + 3] = s[i] & 255; } return out; }
+  function utf8(str) { if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str); var s = unescape(encodeURIComponent(str)), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function hexToBytes(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(2 * i, 2), 16); return a; }
+  function bytesToHex(a) { var s = ""; for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16); return s; }
+  /* PBKDF2-HMAC-SHA256, one 32-byte block. Inner/outer key states are precomputed, so each iteration is 2 compressions. */
+  function pbkdf2Sync(pin, saltHex, iter) {
+    var key = utf8(String(pin)); if (key.length > 64) key = wordsToBytes(sha256Bytes(key));
+    var ip = new Uint8Array(64), op = new Uint8Array(64), i, j;
+    for (i = 0; i < 64; i++) { ip[i] = (key[i] || 0) ^ 0x36; op[i] = (key[i] || 0) ^ 0x5c; }
+    var m = new Int32Array(16);
+    function blockState(bytes) { var s = new Int32Array(IV); for (var k = 0; k < 16; k++) m[k] = (bytes[4 * k] << 24) | (bytes[4 * k + 1] << 16) | (bytes[4 * k + 2] << 8) | bytes[4 * k + 3]; compress(s, m); return s; }
+    var iS = blockState(ip), oS = blockState(op);
+    var salt = hexToBytes(saltHex), first = new Uint8Array(salt.length + 4); first.set(salt); first[salt.length + 3] = 1;
+    var u = sha256Bytes(wordsToBytes(sha256Bytes(first, iS, 64)), oS, 64);   // U1
+    var t = new Int32Array(u), s = new Int32Array(8);
+    // later rounds: message = 32-byte U, padded to one block (length 64+32 bytes = 768 bits)
+    var mm = new Int32Array(16); mm[8] = 0x80000000 | 0; mm[15] = 768;
+    for (i = 1; i < iter; i++) {
+      for (j = 0; j < 8; j++) mm[j] = u[j];
+      s.set(iS); compress(s, mm);
+      for (j = 0; j < 8; j++) mm[j] = s[j];
+      u = new Int32Array(oS); compress(u, mm);
+      for (j = 0; j < 8; j++) t[j] ^= u[j];
+    }
+    return bytesToHex(wordsToBytes(t));
+  }
+  function randomSalt() {
+    var a = new Uint8Array(16), c = typeof crypto !== "undefined" ? crypto : null;
+    if (c && c.getRandomValues) c.getRandomValues(a); else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+    return bytesToHex(a);
+  }
+  function isRecord(r) { return !!(r && r.v === 2 && r.alg === "pbkdf2-sha256" && /^[0-9a-f]{32}$/.test(r.salt || "") && /^[0-9a-f]{64}$/.test(r.hash || "") && Number(r.it) >= MIN_ITER && Number(r.it) <= 2000000); }
+  function verify(pin, rec) {
+    if (!isRecord(rec) || !/^\d{4}$/.test(String(pin || ""))) return false;
+    var h = pbkdf2Sync(String(pin), rec.salt, Number(rec.it)), d = 0;
+    for (var i = 0; i < h.length; i++) d |= h.charCodeAt(i) ^ rec.hash.charCodeAt(i);
+    return d === 0;
+  }
+  function make(pin, uid) {
+    var salt = randomSalt(), rec = { v: 2, alg: "pbkdf2-sha256", it: ITER, salt: salt, hash: "", setAt: new Date().toISOString(), uid: uid || null };
+    var c = typeof crypto !== "undefined" ? crypto : null;
+    if (c && c.subtle && c.subtle.importKey) {
+      return c.subtle.importKey("raw", utf8(String(pin)), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+        return c.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: hexToBytes(salt), iterations: ITER }, k, 256);
+      }).then(function (bits) { rec.hash = bytesToHex(new Uint8Array(bits)); return rec; }, function () { rec.hash = pbkdf2Sync(pin, salt, ITER); return rec; });
+    }
+    rec.hash = pbkdf2Sync(pin, salt, ITER); return Promise.resolve(rec);
+  }
+  return { ITER: ITER, MIN_ITER: MIN_ITER, make: make, verify: verify, isRecord: isRecord, pbkdf2Sync: pbkdf2Sync };
+});
+
 /* cloud-merge.js — pure helpers for cloud progress sync (no network, no DOM).
    Used by cloud.js in the browser and by the Node unit tests.
    - classify(site, key): which localStorage keys are synced, and how
@@ -258,7 +348,8 @@
     enabled: enabled,
     signedIn: function () { return false; },
     confirmParent: function () { return Promise.resolve("pin"); },
-    open: function () {}, syncNow: function () { return Promise.resolve(false); }, status: function () { return "off"; }
+    open: function () {}, syncNow: function () { return Promise.resolve(false); }, status: function () { return "off"; },
+    pinSaved: function () {}, pinVerified: function () {}   // parent PIN sync hooks (login off or logged out: the PIN stays on this device only)
   };
   if (!enabled) return;
 
@@ -293,7 +384,8 @@
       "ml.sent": "登录链接已发到 {email}。请打开邮件点链接（几分钟内没收到，看看垃圾邮件）。", "cs.h": "家长确认", "cs.body": "第一次用这个账号，请先确认：", "cs.btn": "确认并继续", "cs.no": "不同意，退出登录",
       "pc.nopw": "用 Google 或邮件链接登录、还没设过密码的，请用家长 PIN，或者在「我的账号」里设一个密码。", "acct.setpw": "设置或修改密码", "acct.pwdone": "新密码已保存。", "acct.multi": "可以在多台设备上同时登录同一个账号。",
       "del.bodyG": "会永久删除这个账号、所有孩子档案和云端进度，不能恢复。这台设备上的记录会保留。请在下面输入「删除」。", "cb.in": "✅ 已经登录！", "cb.fail": "登录没有完成。可以回到网站再试一次。", "cb.back": "正在回到网站…",
-      "e.mailfail": "确认邮件没有发出去。网站还没开通对外发信，目前只能发给网站管理员的邮箱，而且每小时只能发很少几封。请稍后再试，或联系网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
+      "pin.upH": "同步家长 PIN", "pin.upBody": "这台设备设过家长 PIN，账号里还没有。输入这个 PIN 确认后，它会成为账号的家长 PIN，在所有登录这个账号的设备和两个学习网站上通用。", "pin.upBtn": "确认并同步", "pin.later": "以后再说", "pin.label": "家长 PIN（4 位数字）", "pin.wrong": "PIN 不对。还可以试 {n} 次。", "pin.wait": "错太多次了，请 {m} 分钟后再试。", "pin.synced": "家长 PIN 已同步到账号", "pin.loaded": "已载入账号的家长 PIN", "pin.syncLabel": "把新的家长 PIN 同步到账号", "pin.localOnly": "没有确认账号密码：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。",
+      "e.mailfail": "确认邮件没有发出去。请稍后再试；如果一直这样，请联系网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
       "up.h": "用邮箱注册", "up.btn": "注册", "up.toIn": "已经有账号？去登录",
       "up.consent": "我是孩子的家长或监护人。这里只保存学习进度和孩子的小名，不用填真名。",
       "up.sent": "确认邮件已发到 {email}。请打开邮件，点里面的链接，然后回来登录。", "up.sentH": "📬 去邮箱确认", "up.resend": "没收到？重新发送", "up.resent": "已重新发送。",
@@ -311,7 +403,7 @@
       "cb.ok": "🎉 邮箱确认好了，已经登录！", "cb.bad": "这个链接已经用过或过期了。请回到网站重新登录，或者再发一次邮件。", "cb.wait": "正在确认…", "cb.home": "回到花园",
       "toast.loaded": "☁️ 已载入云端进度", "toast.newer": "另一台设备有新进度。", "toast.reload": "刷新", "toast.in": "登录成功", "toast.kid": "现在是「{nick}」在学习",
       "e.cred": "邮箱或密码不对。", "e.unconfirmed": "这个邮箱还没确认。请先去邮箱点确认链接。", "e.exists": "这个邮箱已经注册过了，请直接登录。", "e.weak": "密码太简单了，请至少 8 位，最好有字母和数字。",
-      "e.rate": "邮件发得太频繁了：网站目前每小时只能发很少几封邮件。请过一小时再试，或联系网站管理员。", "e.notauth": "这个邮箱暂时收不到确认邮件：网站还没开通对外发信，目前只能发给网站管理员的邮箱。请联系网站管理员，或改用 Google 登录（如果已开通）。", "e.email": "请填写正确的邮箱。",
+      "e.rate": "邮件发得太频繁了，请过一会儿（最长一小时）再试，或联系网站管理员。", "e.notauth": "这个邮箱暂时收不到确认邮件：网站还没开通对外发信，目前只能发给网站管理员的邮箱。请联系网站管理员，或改用 Google 登录（如果已开通）。", "e.email": "请填写正确的邮箱。",
       "e.pwlen": "密码至少 8 位。", "e.pwsame": "两次密码不一样。", "e.consent": "请先勾选家长确认。", "e.net": "连不上服务器，请检查网络后再试。", "e.generic": "出错了：{m}", "e.word": "请输入「删除」。", "e.kid": "请填写小名（最多 20 个字）。"
     },
     en: {
@@ -324,7 +416,8 @@
       "ml.sent": "A login link was sent to {email}. Open the email and tap the link (check spam if it hasn't arrived in a few minutes).", "cs.h": "Parent check", "cs.body": "First time with this account. Please confirm:", "cs.btn": "Confirm and continue", "cs.no": "I don't agree, log out",
       "pc.nopw": "Logged in with Google or an email link and never set a password? Use the parent PIN, or set a password under My account.", "acct.setpw": "Set or change password", "acct.pwdone": "New password saved.", "acct.multi": "You can be logged in on several devices at the same time.",
       "del.bodyG": "This permanently deletes the account, every child profile and all cloud progress. It can't be undone. Records on this device are kept. Type DELETE below.", "cb.in": "✅ You're logged in!", "cb.fail": "Login didn't finish. Go back to the site and try again.", "cb.back": "Going back to the site…",
-      "e.mailfail": "The confirmation email could not be sent. The site can only email its owner for now, and only a few emails per hour. Please try later or contact the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
+      "pin.upH": "Sync the parent PIN", "pin.upBody": "This device has a parent PIN and the account has none yet. Enter it to confirm; it then becomes the account's parent PIN on every device logged in to this account and on both learning sites.", "pin.upBtn": "Confirm and sync", "pin.later": "Not now", "pin.label": "Parent PIN (4 digits)", "pin.wrong": "Wrong PIN. {n} tries left.", "pin.wait": "Too many tries. Please wait {m} minutes.", "pin.synced": "Parent PIN synced to the account", "pin.loaded": "The account's parent PIN is now on this device", "pin.syncLabel": "Sync the new parent PIN to the account", "pin.localOnly": "Account password not confirmed: the new PIN only works on this device and is replaced by the account's PIN next time.",
+      "e.mailfail": "The confirmation email could not be sent. Please try again later; if it keeps happening, contact the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
       "up.h": "Sign up with email", "up.btn": "Sign up", "up.toIn": "Have an account? Log in",
       "up.consent": "I am the child's parent or guardian. Only learning progress and a nickname are saved; no real names.",
       "up.sent": "We sent a confirmation email to {email}. Open it, tap the link, then come back and log in.", "up.sentH": "📬 Check your email", "up.resend": "Didn't get it? Send again", "up.resent": "Sent again.",
@@ -342,7 +435,7 @@
       "cb.ok": "🎉 Email confirmed. You're logged in!", "cb.bad": "This link was already used or has expired. Go back to the site and log in, or send the email again.", "cb.wait": "Checking…", "cb.home": "Back to the garden",
       "toast.loaded": "☁️ Cloud progress loaded", "toast.newer": "Another device has newer progress.", "toast.reload": "Refresh", "toast.in": "Logged in", "toast.kid": "{nick} is learning now",
       "e.cred": "Wrong email or password.", "e.unconfirmed": "This email isn't confirmed yet. Tap the link in the confirmation email first.", "e.exists": "This email already has an account. Please log in.", "e.weak": "That password is too weak. Use 8+ characters with letters and numbers.",
-      "e.rate": "Too many emails: the site can only send a few emails per hour for now. Please try again in an hour or contact the site owner.", "e.notauth": "This address can't get emails from the site yet (it can only email its owner for now). Please contact the site owner, or use Google login if it is available.", "e.email": "Please enter a valid email.",
+      "e.rate": "Too many emails. Please try again a bit later (up to an hour) or contact the site owner.", "e.notauth": "This address can't get emails from the site yet (it can only email its owner for now). Please contact the site owner, or use Google login if it is available.", "e.email": "Please enter a valid email.",
       "e.pwlen": "The password needs 8+ characters.", "e.pwsame": "The two passwords are different.", "e.consent": "Please tick the parent box first.", "e.net": "Can't reach the server. Check the connection and try again.", "e.generic": "Something went wrong: {m}", "e.word": "Please type DELETE.", "e.kid": "Please enter a nickname (up to 20 characters)."
     }
   };
@@ -408,7 +501,7 @@
   }
   function injectCss() {
     if (document.querySelector("link[data-cloud-css]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261130a"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201p"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
   }
   function makeClient() {
     if (typeof window.__CLOUD_CLIENT_FACTORY__ === "function") return window.__CLOUD_CLIENT_FACTORY__(SB_URL, SB_KEY);   // tests only
@@ -572,6 +665,7 @@
     closeSheet();
     if (!fromLoad) toast(T("toast.kid", { nick: s.nickname }));
     await syncNow(true);
+    await pinSync();
   }
   function hasBaseFor(b) { var x = jget(K_BASE); return !!(x && x.uid === b.uid && x.sid === b.sid); }
   async function doMerge(yes) {
@@ -582,6 +676,7 @@
     }
     closeSheet();
     await syncNow(true, true);
+    await pinSync();
   }
   async function logout() {
     var ok = state.student ? await syncNow(false) : true;
@@ -606,9 +701,72 @@
      opts.tap: finish with one more tap, so the next step (opening the phone's file chooser for 导入进度) runs inside a real tap */
   API.confirmParent = function (label, opts) {
     if (!API.signedIn() || noPassword(user())) return Promise.resolve("pin");
-    return new Promise(function (res) { pcResolve = res; openSheet("parent", { label: label || "", tap: !!(opts && opts.tap) }); });
+    if (pcResolve) { var prev = pcResolve; pcResolve = null; prev("cancel"); }
+    return new Promise(function (res) { pcResolve = res; openSheet("parent", { label: label || "", tap: !!(opts && opts.tap), noPin: !!(opts && opts.noPin) }); });
   };
   function finishParent(v) { var r = pcResolve; pcResolve = null; closeSheet(); if (r) r(v); }
+
+  /* ---------- parent PIN sync (one PIN per parent account, both sites) ----------
+     Cloud copy: site_state rows (site "account", storage_key "parent-pin") under every child of the account, so no new table is needed and the
+     existing owner-only RLS applies. Only the PBKDF2 record from cloud-pin.js is stored. On this device the record replaces the site's own
+     PIN record (the site checks v2 records with CloudPin.verify, offline too). Wrong-PIN counting and the 5-minute lock stay per device. */
+  var PIN_SITE = "account", PIN_KEYNAME = "parent-pin", S_PINLATER = P + "pinlater";
+  var CP = window.CloudPin;
+  function sitePin() { return window.CloudSitePin || null; }
+  function localPinKey() { var sp = sitePin(); return (sp && sp.key) || C.PIN_KEY || null; }
+  function readLocalPin() { var k = localPinKey(); return k ? jget(k) : null; }
+  function writeLocalPin(rec) { var k = localPinKey(); if (k) lsSet(k, JSON.stringify(rec)); }
+  function sameRec(a, b) { return !!(a && b && a.salt === b.salt && a.hash === b.hash); }
+  function newer(a, b) { return String(a && a.setAt || "") > String(b && b.setAt || ""); }
+  async function pushPin(rec) {
+    var u = user(); if (!u || !CP || !CP.isRecord(rec)) return false;
+    if (!state.students.length) { try { await loadStudents(); } catch (e) { return false; } }
+    if (!state.students.length) return false;
+    var data = { v: 2, alg: rec.alg, it: rec.it, salt: rec.salt, hash: rec.hash, setAt: rec.setAt, uid: u.id };
+    var rows = state.students.map(function (s) { return { student_id: s.id, owner_id: u.id, site: PIN_SITE, storage_key: PIN_KEYNAME, part: "", data: data }; });
+    var r = await client.from(T_STATE).upsert(rows, { onConflict: "student_id,site,storage_key,part" });
+    if (r.error) { if (window.console) console.warn("cloud pin:", r.error.message); return false; }
+    state.cloudPin = data; return true;
+  }
+  var pinBusy = null;
+  function pinSync() { if (!pinBusy) pinBusy = doPinSync().catch(function (e) { if (window.console) console.warn("cloud pin:", e && e.message || e); }).then(function () { pinBusy = null; }); return pinBusy; }
+  async function doPinSync() {
+    var u = user(); if (!u || !CP || !localPinKey()) return;
+    var r = await client.from(T_STATE).select("student_id,data").eq("site", PIN_SITE).eq("storage_key", PIN_KEYNAME);
+    if (r.error) return;   // offline: the record cached on this device keeps working
+    var cloud = null; (r.data || []).forEach(function (x) { if (CP.isRecord(x.data) && (!cloud || newer(x.data, cloud))) cloud = x.data; });
+    state.cloudPin = cloud; state.pinChecked = true;
+    var local = readLocalPin(), mine = CP.isRecord(local) && local.uid === u.id;
+    if (cloud) {
+      if (mine && newer(local, cloud) && !sameRec(local, cloud)) { await pushPin(local); return; }   // changed here while offline
+      if (!sameRec(local, cloud)) { writeLocalPin(cloud); toast(T("pin.loaded")); }                 // the account's PIN becomes this device's PIN
+      var have = {}; (r.data || []).forEach(function (x) { if (sameRec(x.data, cloud)) have[x.student_id] = 1; });
+      if (!state.students.length) { try { await loadStudents(); } catch (e) {} }
+      if (state.students.some(function (s) { return !have[s.id]; })) await pushPin(cloud);         // a child added later gets the copy too
+      return;
+    }
+    if (mine) { await pushPin(local); return; }                                                      // set while logged in, upload didn't happen yet
+    if (local && sitePin() && sitePin().verify) {                                                    // a PIN chosen on this device before login: confirm it first
+      var later = null; try { later = SS.getItem(S_PINLATER); } catch (e) {}
+      if (later !== u.id && (!sheet || sheet.hidden)) openSheet("pin-up");
+    }
+  }
+  API.pinSaved = function (pin, via) {
+    if (!API.signedIn() || !CP) return;
+    (async function () {
+      if (via === "phrase" && !noPassword(user())) {   // 我是家长 is printed on the page, so a phrase reset only reaches the account after the account password
+        var ok = await API.confirmParent(T("pin.syncLabel"), { noPin: true });
+        if (ok !== "ok") { toast(T("pin.localOnly")); return; }
+      }
+      var rec = await CP.make(pin, user().id); writeLocalPin(rec);
+      if (await pushPin(rec)) toast(T("pin.synced"));
+    })().catch(function (e) { if (window.console) console.warn("cloud pin:", e && e.message || e); });
+  };
+  API.pinVerified = function (pin) {   // the old-style device PIN was just typed correctly: if the account has no PIN yet, it becomes the account's PIN
+    if (!API.signedIn() || !CP || !state.pinChecked || state.cloudPin) return;
+    var local = readLocalPin(); if (CP.isRecord(local) && local.uid === user().id) return;
+    CP.make(pin, user().id).then(function (rec) { writeLocalPin(rec); return pushPin(rec); }).then(function (ok) { if (ok) toast(T("pin.synced")); }).catch(function () {});
+  };
 
   /* ---------- UI: chip, banner, sheet, toast ---------- */
   var focusedView = null, chip = null, sheet = null, view = null, viewArg = null, msg = "", msgOk = false, busy = false;
@@ -672,6 +830,8 @@
       case "ml": return "<h3>" + esc(T("ml.h")) + "</h3><p class=\"cloud-note\">" + esc(T("ml.note")) + "</p>" + field("email", T("email"), "email", "email") + btn("magic", T("ml.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("back")) + "</div>";
       case "consent": return "<h3>" + esc(T("cs.h")) + "</h3><p class=\"cloud-note\">" + esc(T("cs.body")) + "</p><p class=\"cloud-email\">" + esc(u ? u.email : "") + "</p>" +
         "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("consent-ok", T("cs.btn"), "primary") + "<div class=\"cloud-links\">" + link("consent-no", T("cs.no")) + "</div>";
+      case "pin-up": return "<h3>" + esc(T("pin.upH")) + "</h3><p class=\"cloud-note\">" + esc(T("pin.upBody")) + "</p>" + field("pin", T("pin.label"), "password", "off", " inputmode=\"numeric\" maxlength=\"4\" pattern=\"[0-9]*\"") +
+        btn("pin-up-ok", T("pin.upBtn"), "primary") + "<div class=\"cloud-links\">" + link("pin-later", T("pin.later")) + "</div>";
       case "setpw": return "<h3>" + esc(T("acct.setpw")) + "</h3>" + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") + btn("setpw-ok", T("rec.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-acct", T("cancel")) + "</div>";
       case "up": return "<h3>" + esc(T("up.h")) + "</h3>" + googleBlock() + field("email", T("email"), "email", "email") + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") +
         "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("signup", T("up.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("up.toIn")) + "</div>";
@@ -687,8 +847,8 @@
         "<p class=\"cloud-small\">" + esc(state.lastSync ? T("acct.last", { t: fmtTime(state.lastSync) }) : T("acct.never")) + (state.status === "offline" ? " · " + esc(T("chip.off")) : "") + "</p>" +
         btn("sync", T("acct.sync"), "primary") + btn("signout", T("acct.out")) + "<p class=\"cloud-small\">" + esc(T("acct.multi")) + " " + esc(T("acct.shared")) + "</p><div class=\"cloud-links\">" + link("go-setpw", T("acct.setpw")) + link("go-del", T("acct.del"), "danger") + "</div>";
       case "parent": var lk = plock(), wait = Math.ceil((lk.until - Date.now()) / 60000);
-        return "<h3>" + esc(T("pc.h")) + "</h3><p class=\"cloud-note\">" + esc(T("pc.body", { label: a.label || "", email: u ? u.email : "" })) + "</p>" + field("pw", T("pw"), "password", "current-password") + "<p class=\"cloud-small\">" + esc(T("pc.nopw")) + "</p>" +
-          (wait > 0 ? "<p class=\"cloud-msg\">" + esc(T("pc.locked", { m: wait })) + "</p>" : "") + btn("pc-ok", T("pc.btn"), "primary") + "<div class=\"cloud-links\">" + link("pc-pin", T("pc.pin")) + link("pc-cancel", T("cancel")) + "</div>";
+        return "<h3>" + esc(T("pc.h")) + "</h3><p class=\"cloud-note\">" + esc(T("pc.body", { label: a.label || "", email: u ? u.email : "" })) + "</p>" + field("pw", T("pw"), "password", "current-password") + (a.noPin ? "" : "<p class=\"cloud-small\">" + esc(T("pc.nopw")) + "</p>") +
+          (wait > 0 ? "<p class=\"cloud-msg\">" + esc(T("pc.locked", { m: wait })) + "</p>" : "") + btn("pc-ok", T("pc.btn"), "primary") + "<div class=\"cloud-links\">" + (a.noPin ? "" : link("pc-pin", T("pc.pin"))) + link("pc-cancel", T("cancel")) + "</div>";
       case "pc-go": return "<h3>✅ " + esc(T("pc.h")) + "</h3><p class=\"cloud-note\">" + esc(a.label || "") + "</p>" + btn("pc-go", T("pc.go"), "primary") + "<div class=\"cloud-links\">" + link("pc-cancel", T("cancel")) + "</div>";
       case "del": var np = noPassword(u); return "<h3>" + esc(T("del.h")) + "</h3><p class=\"cloud-note\">" + esc(T(np ? "del.bodyG" : "del.body")) + "</p>" + (np ? "" : field("pw", T("pw"), "password", "current-password")) + field("word", "", "text", "off") +
         btn("del-ok", T("del.btn"), "danger") + "<div class=\"cloud-links\">" + link("go-acct", T("cancel")) + "</div>";
@@ -742,6 +902,15 @@
     if (act === "go-kids") return run(async function () { await loadStudents(); openSheet("kids"); });
     if (act === "go-del") return openSheet("del");
     if (act === "go-ml") return openSheet("ml");
+    if (act === "pin-later") { try { SS.setItem(S_PINLATER, user() ? user().id : "1"); } catch (e) {} return closeSheet(); }
+    if (act === "pin-up-ok") return run(async function () {
+      var sp = sitePin(); if (!sp) return closeSheet();
+      var pin = val("pin"), r = sp.verify(pin);
+      if (!r || !r.ok) { var inp = sheet.querySelector("[name=pin]"); if (inp) inp.value = ""; throw F(r && r.why === "wait" ? T("pin.wait", { m: Math.ceil((r.wait || 300) / 60) }) : T("pin.wrong", { n: r && r.left != null ? r.left : 0 })); }
+      var rec = await CP.make(pin, user().id); writeLocalPin(rec);
+      if (!(await pushPin(rec))) throw F(T("e.net"));
+      closeSheet(); toast(T("pin.synced"));
+    });
     if (act === "go-setpw") return openSheet("setpw");
     if (act === "google") return run(async function () {
       rememberReturn();
@@ -843,7 +1012,7 @@
   function relang() { setChip(); if (sheet && !sheet.hidden) renderSheet(); }
   document.addEventListener("garden:lang", relang);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang]")) setTimeout(relang, 0); });
-  window.addEventListener("online", function () { syncNow(false); });
+  window.addEventListener("online", function () { syncNow(false); if (user() && state.student) pinSync(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden && pushTimer) { clearTimeout(pushTimer); firstDirtyAt = 0; syncNow(false); } });
 
   async function startAuthPage() {
