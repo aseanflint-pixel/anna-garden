@@ -1,0 +1,21 @@
+#btn-ladder{font-weight:800}
+.ladder-lead{margin:0 0 12px;line-height:1.5;color:#5c4630}
+.ladder-h{margin:16px 0 8px;font-size:1.05rem}
+.ladder-level{margin:0 0 8px;font-weight:800;color:#2f5d34}
+.ladder-steps{display:flex;gap:6px;margin:8px 0 12px}
+.ladder-steps i{flex:1;text-align:center;font-style:normal;font-size:.78rem;font-weight:800;padding:6px 0;border-radius:999px;background:#efe6d4;color:#6b5640}
+.ladder-steps i.on{background:#6aa84f;color:#fff}
+.ladder-beat{margin:10px 0 0;font-weight:800}
+.ladder-list{list-style:none;margin:0;padding:0}
+.ladder-list li{padding:8px 0;border-top:1px solid #e6dcc2}
+.ladder-list b{display:block}
+.ladder-list span{color:#5c4630;font-size:.9rem}
+.ladder-past,.ladder-back{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid #e6dcc2;background:#fff;font:inherit;font-weight:800;color:#3d2a14;cursor:pointer}
+.ladder-when{margin:0 0 8px;color:#6b5640}
+.ladder-card{max-width:440px}
+.place-card .skill{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid #e6dcc2}
+.place-card .skill b{font-size:.95rem}
+.place-card .skill em{font-style:normal;font-weight:800;text-align:right}
+.place-card .skill em.mastered{color:#2f5d34}
+.place-card .skill em.stuck{color:#c4503a}
+.delta{font-size:.75rem;font-weight:700;color:#6b5640}

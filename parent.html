@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bloomastery · 家长看板</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/brand/brand.css?v=20261202c">
+<link rel="stylesheet" href="assets/parent/dashboard.css?v=20261215b">
+<link rel="stylesheet" href="assets/feedback/feedback.css?v=20261215b">
+<script>
+window.BLOOM_PAGE = "parent";
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get("lang") === "en" || q.get("lang") === "zh") {
+    try { localStorage.setItem("anna-garden.lang.v1", q.get("lang")); } catch (e) {}
+  }
+})();
+</script>
+<script src="assets/i18n.js?v=fb8f428e"></script>
+<script src="assets/parent/report.js?v=20261215b"></script>
+<script src="assets/cloud/cloud-config.js?v=20261201h"></script>
+<script>if (window.CLOUD_CONFIG) CLOUD_CONFIG.MOUNT = { selector: "#parent-tools" };</script>
+<script src="assets/cloud/cloud.js?v=20261215b"></script>
+<script src="assets/feedback/feedback.js?v=20261215b"></script>
+<script src="assets/parent/demo-data.js?v=20261215b"></script>
+<script src="assets/parent/dashboard.js?v=20261215b"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="brand"><img src="assets/brand/bloomastery-mark.svg" alt="" width="28" height="28"> Bloomastery</span>
+    <a class="back" href="index.html" data-back>回到花园</a>
+    <button type="button" class="fb" data-feedback>反馈</button>
+    <div class="lang-slot" data-lang-slot="1"></div>
+  </div>
+  <div id="parent-tools"></div>
+</header>
+<main>
+  <p class="lead">正在读取…</p>
+</main>
+</body>
+</html>
