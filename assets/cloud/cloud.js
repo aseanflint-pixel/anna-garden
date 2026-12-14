@@ -837,11 +837,18 @@
       chip.classList.remove("cloud-chip-float");
     } else if (!host && !chip.parentNode) { chip.classList.add("cloud-chip-float"); document.body.appendChild(chip); }
   }
+  function bannerMarkup() {
+    return "<span>" + esc(T("banner")) + "</span><button type=\"button\" class=\"cloud-banner-go\">" + esc(T("banner.go")) + "</button><button type=\"button\" class=\"cloud-banner-x\" aria-label=\"" + esc(T("close")) + "\">×</button>";
+  }
+  function refreshBanner() {
+    var el = document.querySelector(".cloud-banner");
+    if (el) el.innerHTML = bannerMarkup();
+  }
   function banner() {
     if (AUTH_PAGE || user() || /^#(p=|diag|parent)/.test(location.hash)) return;
     var b = jget(K_BANNER); if (b && b.until > Date.now()) return;
     var el = document.createElement("div"); el.className = "cloud-banner"; el.setAttribute("data-cloud-theme", THEME); el.setAttribute("role", "status");
-    el.innerHTML = "<span>" + esc(T("banner")) + "</span><button type=\"button\" class=\"cloud-banner-go\">" + esc(T("banner.go")) + "</button><button type=\"button\" class=\"cloud-banner-x\" aria-label=\"" + esc(T("close")) + "\">×</button>";
+    el.innerHTML = bannerMarkup();
     el.addEventListener("click", function (e) {
       if (e.target.closest(".cloud-banner-go")) { el.remove(); API.open("in"); }
       else if (e.target.closest(".cloud-banner-x")) { el.remove(); lsSet(K_BANNER, JSON.stringify({ until: Date.now() + 14 * 864e5 })); }
@@ -1082,13 +1089,18 @@
   }
 
   /* ---------- start ---------- */
-  function relang() { setChip(); if (sheet && !sheet.hidden) renderSheet(); }
+  function relang() { setChip(); refreshBanner(); if (sheet && !sheet.hidden) renderSheet(); }
   document.addEventListener("garden:lang", relang);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang]")) setTimeout(relang, 0); });
+  // subject tabs change html[lang] without a garden:lang event (华文 pages stay Chinese); keep the banner with the language on screen
+  if (window.MutationObserver) new MutationObserver(relang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.addEventListener("online", function () { syncNow(false); if (user() && state.student) pinSync(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden && pushTimer) { clearTimeout(pushTimer); firstDirtyAt = 0; syncNow(false); } });
 
   function linkKind(k, type) { return k === "signup" || k === "magic" || k === "recovery" ? k : type === "recovery" ? "recovery" : type === "magiclink" ? "magic" : "signup"; }
+  function emailLinkLanding(get) {   // confirm / magic / recovery link (implicit hash, token_hash, or PKCE code). A plain visit has none of these.
+    return !!(get("token_hash") || get("code") || get("access_token") || get("refresh_token") || get("error") || get("error_description") || get("error_code") || get("type") || get("k"));
+  }
   function landed(kind) {   // signed in from an email link: back to the page that asked (same device), else a "done" card
     var ret = returnUrl();
     if (ret) { openSheet("cb", { title: T("cb.back") }); lsDel(K_RET); setTimeout(function () { location.replace(ret); }, 600); return; }
@@ -1101,6 +1113,13 @@
     if (th) {   // new-style link (email template with {{ .TokenHash }}): wait for a tap before using the token
       state.ready = true;
       return openSheet("tok", { th: th, kind: type === "recovery" ? "recovery" : kind });
+    }
+    if (!emailLinkLanding(get)) {   // opened directly, or the saved session has expired: login options, not "this confirmation link was already used"
+      openSheet("in");
+      var s1 = null; try { s1 = (await client.auth.getSession()).data.session; } catch (e) {}
+      state.session = s1; state.ready = true;
+      if (s1 && view === "in") openSheet("cb", { title: T("cb.in"), home: true });
+      return;
     }
     openSheet("cb", { title: T("cb.wait") });
     if (err) {

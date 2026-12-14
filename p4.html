@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomastery · 四年级</title>
+<link rel="canonical" href="index.html?grade=4">
+<!-- P4 is index.html. ?grade=4 is the existing "stay on this grade" flag, so the root's resume-last-grade jump does not send this visit away. -->
+<meta http-equiv="refresh" content="0; url=index.html?grade=4">
+<script>
+(function () {
+  var q = location.search;
+  if (!/[?&]grade=4/.test(q)) q += (q ? "&" : "?") + "grade=4";
+  location.replace("index.html" + q + location.hash);
+})();
+</script>
+</head>
+<body>
+<p><a href="index.html?grade=4">四年级 · Primary 4</a></p>
+</body>
+</html>
