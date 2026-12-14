@@ -1,7 +1,6 @@
 # Cloud login (email + password) and progress sync
 
-Status: built, **switched off**. `assets/cloud/cloud-config.js` has empty `SUPABASE_URL` / `SUPABASE_ANON_KEY`, so
-`cloud.js` returns at once: no login button, no banner, no network calls, localStorage untouched. The site behaves as before.
+Status: **on**. `assets/cloud/cloud-config.js` has the project URL and the publishable key, so the login button, banner and progress sync run. Leave either value empty to switch login off again; the site then keeps progress only on this device. The key in that file is the public publishable key. Never put a secret or service_role key there.
 
 ## Files
 | file | what |

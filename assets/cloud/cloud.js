@@ -135,6 +135,7 @@
     "anna-garden": [
       { re: /^anna-garden\.(?:p(\d)\.)?progress\.v1$/, kind: "progress", grade: function (m) { return m[1] ? "P" + m[1] : "P4"; } },
       { re: /^anna-garden\.(?:p(\d)\.)?diag\.v1$/, kind: "diag", grade: function (m) { return m[1] ? "P" + m[1] : "P4"; } },
+      { re: /^anna-garden\.p(\d)\.placement\.v1$/, kind: "diag", grade: function (m) { return "P" + m[1]; } },
       { re: /^anna-garden\.p(\d)\.watched\.v1$/, kind: "state", grade: function (m) { return "P" + m[1]; } }
     ],
     "xiaoshu-sec1": [
@@ -410,7 +411,7 @@
       "back": "← 返回", "close": "关闭", "cancel": "取消", "ok": "好的",
       "acct.h": "我的账号", "acct.kid": "正在学习", "acct.switch": "换一个孩子", "acct.sync": "立即同步", "acct.last": "上次同步：{t}", "acct.never": "还没同步",
       "acct.out": "退出登录", "acct.del": "删除账号和云端数据", "acct.shared": "同一个账号也能在另一个学习网站登录。",
-      "kid.h": "谁在这台设备上学习？", "kid.add": "＋ 添加孩子", "kid.name": "孩子的小名（不用真名）", "kid.save": "保存", "kid.none": "还没有孩子档案，先添加一个吧。", "kid.max": "最多 10 个孩子档案。",
+      "kid.h": "谁在这台设备上学习？", "kid.add": "＋ 添加孩子", "kid.name": "孩子的小名（不用真名）", "kid.save": "保存", "kid.none": "还没有孩子档案，先添加一个吧。", "kid.keep": "这台设备上已有的练习记录会在下一步并入这个孩子，不会丢掉。", "kid.max": "最多 10 个孩子档案。", "acct.dash": "家长看板",
       "merge.h": "这台设备上已有学习记录", "merge.body": "这里有 {n} 个知识点的记录还没上云。要并入「{nick}」的云端进度吗？两边都会保留，同一题取更好的成绩。",
       "merge.yes": "合并（推荐）", "merge.no": "不合并，只用云端进度", "merge.noNote": "不合并时，本机记录会另存一份备份，不会删掉。",
       "out.unsaved": "还有记录没上传（可能没联网）。现在退出，本机记录会留在这台设备上。仍要退出吗？", "out.done": "已退出。进度都在云端，下次登录就回来。",
@@ -443,7 +444,7 @@
       "back": "← Back", "close": "Close", "cancel": "Cancel", "ok": "OK",
       "acct.h": "My account", "acct.kid": "Learning now", "acct.switch": "Switch child", "acct.sync": "Sync now", "acct.last": "Last sync: {t}", "acct.never": "Not synced yet",
       "acct.out": "Log out", "acct.del": "Delete account and cloud data", "acct.shared": "The same account also works on the other learning site.",
-      "kid.h": "Who is learning on this device?", "kid.add": "+ Add a child", "kid.name": "Child's nickname (no real name)", "kid.save": "Save", "kid.none": "No child profile yet. Add one first.", "kid.max": "Up to 10 child profiles.",
+      "kid.h": "Who is learning on this device?", "kid.add": "+ Add a child", "kid.name": "Child's nickname (no real name)", "kid.save": "Save", "kid.none": "No child profile yet. Add one first.", "kid.keep": "Practice already saved on this device is merged into this child in the next step, so it is not lost.", "kid.max": "Up to 10 child profiles.", "acct.dash": "Parent dashboard",
       "merge.h": "This device already has progress", "merge.body": "There are records for {n} topics here that aren't in the cloud yet. Add them to {nick}'s cloud progress? Both are kept; for the same question the better result wins.",
       "merge.yes": "Merge (recommended)", "merge.no": "Don't merge, use the cloud only", "merge.noNote": "If you don't merge, this device's records are kept as a backup copy, not deleted.",
       "out.unsaved": "Some records haven't been uploaded yet (maybe offline). If you log out now they stay on this device. Log out anyway?", "out.done": "Logged out. Your progress is in the cloud and comes back when you log in.",
@@ -795,6 +796,9 @@
       if (later !== u.id && (!sheet || sheet.hidden)) openSheet("pin-up");
     }
   }
+  API.client = function () { return client; };
+  API.student = function () { return state.student; };
+  API.ready = function () { return !!state.ready; };
   API.pinSaved = function (pin, via) {
     if (!API.signedIn() || !CP) return;
     (async function () {
@@ -845,7 +849,7 @@
     if (el) el.innerHTML = bannerMarkup();
   }
   function banner() {
-    if (AUTH_PAGE || user() || /^#(p=|diag|parent)/.test(location.hash)) return;
+    if (AUTH_PAGE || window.BLOOM_PAGE || user() || /^#(p=|diag|parent)/.test(location.hash)) return;
     var b = jget(K_BANNER); if (b && b.until > Date.now()) return;
     var el = document.createElement("div"); el.className = "cloud-banner"; el.setAttribute("data-cloud-theme", THEME); el.setAttribute("role", "status");
     el.innerHTML = bannerMarkup();
@@ -894,7 +898,7 @@
         "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("signup", T("up.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("up.toIn")) + "</div>";
       case "sent": return "<h3>" + esc(T("up.sentH")) + "</h3><p class=\"cloud-note\">" + esc(T("up.sent", { email: a.email || "" })) + "</p>" + btn("go-in", T("in.btn"), "primary") + "<div class=\"cloud-links\">" + link("resend", T("up.resend")) + "</div>";
       case "fp": return "<h3>" + esc(T("fp.h")) + "</h3><p class=\"cloud-note\">" + esc(T("fp.note")) + "</p>" + field("email", T("email"), "email", "email") + btn("forgot", T("fp.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("back")) + "</div>";
-      case "kids": return "<h3>" + esc(T("kid.h")) + "</h3>" + (state.students.length ? kidList() : "<p class=\"cloud-note\">" + esc(T("kid.none")) + "</p>") +
+      case "kids": return "<h3>" + esc(T("kid.h")) + "</h3>" + (state.students.length ? kidList() : "<p class=\"cloud-note\">" + esc(T("kid.none")) + "</p><p class=\"cloud-note\">" + esc(T("kid.keep")) + "</p>") +
         (state.students.length < 10 ? "<div class=\"cloud-add\">" + field("nick", T("kid.name"), "text", "off", " maxlength=\"20\"") + btn("addkid", T("kid.save"), state.students.length ? "" : "primary") + "</div>" : "<p class=\"cloud-note\">" + esc(T("kid.max")) + "</p>") +
         (state.student ? "<div class=\"cloud-links\">" + link("go-acct", T("back")) + "</div>" : "");
       case "merge": return "<h3>" + esc(T("merge.h")) + "</h3><p class=\"cloud-note\">" + esc(T("merge.body", { n: a.n, nick: state.student ? state.student.nickname : "" })) + "</p>" +
@@ -902,7 +906,7 @@
       case "account": return "<h3>" + esc(T("acct.h")) + "</h3><p class=\"cloud-email\">" + esc(u ? u.email : "") + "</p>" +
         "<div class=\"cloud-row\"><span>" + esc(T("acct.kid")) + "</span><strong>" + esc(state.student ? state.student.nickname : "—") + "</strong>" + link("go-kids", T("acct.switch")) + "</div>" +
         "<p class=\"cloud-small\">" + esc(state.lastSync ? T("acct.last", { t: fmtTime(state.lastSync) }) : T("acct.never")) + (state.status === "offline" ? " · " + esc(T("chip.off")) : "") + "</p>" +
-        btn("sync", T("acct.sync"), "primary") + btn("signout", T("acct.out")) + "<p class=\"cloud-small\">" + esc(T("acct.multi")) + " " + esc(T("acct.shared")) + "</p><div class=\"cloud-links\">" + link("go-setpw", T("acct.setpw")) + link("go-del", T("acct.del"), "danger") + "</div>";
+        "<a class=\"cloud-btn\" href=\"" + esc(ROOT + "parent.html") + "\">" + esc(T("acct.dash")) + "</a>" + btn("sync", T("acct.sync"), "primary") + btn("signout", T("acct.out")) + "<p class=\"cloud-small\">" + esc(T("acct.multi")) + " " + esc(T("acct.shared")) + "</p><div class=\"cloud-links\">" + link("go-setpw", T("acct.setpw")) + link("go-del", T("acct.del"), "danger") + "</div>";
       case "parent": var lk = plock(), wait = Math.ceil((lk.until - Date.now()) / 60000);
         return "<h3>" + esc(T("pc.h")) + "</h3><p class=\"cloud-note\">" + esc(T("pc.body", { label: a.label || "", email: u ? u.email : "" })) + "</p>" + field("pw", T("pw"), "password", "current-password") + (a.noPin ? "" : "<p class=\"cloud-small\">" + esc(T("pc.nopw")) + "</p>") +
           (wait > 0 ? "<p class=\"cloud-msg\">" + esc(T("pc.locked", { m: wait })) + "</p>" : "") + btn("pc-ok", T("pc.btn"), "primary") + "<div class=\"cloud-links\">" + (a.noPin ? "" : link("pc-pin", T("pc.pin"))) + link("pc-cancel", T("cancel")) + "</div>";
@@ -1158,6 +1162,7 @@
     if (state.session && CP) dropBadPend(user());
     var openIn = null; try { openIn = SS.getItem(S_OPENIN); SS.removeItem(S_OPENIN); } catch (e) {}
     if (state.session) await afterSignIn(true); else if (openIn) openSheet("in"); else banner();
+    try { window.dispatchEvent(new CustomEvent("bloom:ready")); } catch (e) {}
   }
   function boot() { start().catch(function (e) { if (window.console) console.warn("cloud:", e && e.message || e); state.status = "offline"; setChip(); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

@@ -1,0 +1,14 @@
+.bloom-fb-btn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;min-height:44px;padding:8px 14px;border:0;border-radius:999px;background:#f0c43a;color:#3d2a04;font:inherit;font-weight:800;box-shadow:0 3px 0 #c49216;cursor:pointer}
+.bloom-fb{position:fixed;inset:0;z-index:12000;display:flex;align-items:flex-end;justify-content:center;font-family:"Nunito","Quicksand","Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
+.bloom-fb[hidden]{display:none}
+.bloom-fb-back{position:absolute;inset:0;background:rgba(20,16,8,.5)}
+.bloom-fb-card{position:relative;width:min(440px,100%);box-sizing:border-box;padding:18px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fffef6;color:#3d2a14}
+.bloom-fb-card h2{margin:0 0 6px;font-size:1.25rem}
+.bloom-fb-card p{margin:0 0 10px;color:#5c4630;line-height:1.5}
+.bloom-fb-card textarea{box-sizing:border-box;width:100%;min-height:120px;padding:10px 12px;border:2px solid #e6dcc2;border-radius:14px;font:inherit;font-size:16px;color:#3d2a14}
+.bloom-fb-card button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border-radius:999px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.bloom-fb-pri{background:#f0c43a;color:#3d2a04;box-shadow:0 3px 0 #c49216}
+.bloom-fb-quiet{background:transparent;color:#2f5d34}
+.bloom-fb-msg{font-weight:700}
+header .fb{min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff8e6;font:inherit;font-weight:800;cursor:pointer}
+@media (min-width:640px){.bloom-fb{align-items:center}.bloom-fb-card{border-radius:22px;margin:16px}}
