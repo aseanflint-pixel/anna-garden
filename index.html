@@ -213,6 +213,8 @@ body.modal-open{overflow:hidden}
 })();</script>
 <!-- garden-practice-css:start -->
   <link rel="stylesheet" href="assets/practice.css">
+  <link rel="stylesheet" href="assets/garden-art.css?v=20261215f">
+  <script src="assets/garden-art.js?v=20261215f"></script>
   <link rel="stylesheet" href="assets/plants.css?v=20261129a">
   <link rel="stylesheet" href="assets/lessons.css?v=20261128a">
   <script src="assets/i18n.js?v=fb8f428e"></script>
@@ -2003,71 +2005,6 @@ function $(sel, root=document){ return root.querySelector(sel); }
 function starsHTML(n){
   return [1,2,3].map(i => `<span class="star ${i<=n?"on":""}" aria-hidden="true">★</span>`).join("");
 }
-function flowerSVG(kind, status, pct){
-  const p = typeof pct === "number" ? pct : (status==="conquered" ? 100 : (status==="progress" ? 40 : 0));
-  const grown = p >= 100;
-  const seed = p <= 0;
-  const grey = status==="locked" ? 'style="filter:grayscale(.7);opacity:.7"' : "";
-  if(seed){
-    const seedColor = status==="locked" ? "#9a9084" : "#6b4223";
-    return `<svg viewBox="0 0 110 118" ${grey} aria-hidden="true">
-      <ellipse cx="55" cy="104" rx="18" ry="5" fill="rgba(0,0,0,.12)"/>
-      <ellipse cx="55" cy="90" rx="7" ry="10" fill="${seedColor}" transform="rotate(-25 55 90)"/>
-      ${status==="todo" ? '<path d="M55 82c0-10 8-16 8-16" stroke="#6aaa4a" stroke-width="2" fill="none"/>' : ""}
-    </svg>`;
-  }
-  const stemH = grown ? 70 : Math.round(38 + (p / 100) * 26);
-  const stem = `<path d="M55 104 C55 ${104-stemH*.3}, 55 ${104-stemH*.6}, 55 ${104-stemH}" stroke="#2f7a3c" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  const leafs = `<path d="M55 ${104-stemH*.45} C40 ${104-stemH*.55}, 32 ${104-stemH*.3}, 38 ${104-stemH*.2}" fill="#57a34a"/>
-                 <path d="M55 ${104-stemH*.6} C70 ${104-stemH*.7}, 78 ${104-stemH*.45}, 72 ${104-stemH*.35}" fill="#3f8f4b"/>`;
-  const heads = {
-    sunflower: grown
-      ? `<g transform="translate(55 ${104-stemH})">${Array.from({length:12},(_,i)=>`<ellipse cx="0" cy="-16" rx="5" ry="11" fill="#f0c43a" transform="rotate(${i*30})"/>`).join("")}<circle r="11" fill="#6b4223"/><circle r="7" fill="#3d2614"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#8fcf5a"/><circle cy="-2" r="5" fill="#f0c43a"/></g>`,
-    clover: grown
-      ? `<g transform="translate(55 ${104-stemH})"><circle cx="-8" cy="-4" r="8" fill="#3f8f4b"/><circle cx="8" cy="-4" r="8" fill="#3f8f4b"/><circle cx="0" cy="-14" r="8" fill="#57a34a"/><circle cx="0" cy="-4" r="5" fill="#2f7a3c"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><circle cx="0" cy="-8" r="8" fill="#8fcf5a"/></g>`,
-    tulip: grown
-      ? `<g transform="translate(55 ${104-stemH})"><ellipse cx="-11" cy="-14" rx="11" ry="20" fill="#e8617a"/><ellipse cx="11" cy="-14" rx="11" ry="20" fill="#e8617a"/><ellipse cx="0" cy="-20" rx="12" ry="24" fill="#ff6b8a"/><circle cy="0" r="3.5" fill="#f0c43a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cx="0" cy="-10" rx="7" ry="11" fill="#8fcf5a"/><ellipse cx="0" cy="-14" rx="5" ry="7" fill="#ff8fa0"/></g>`,
-    rose: grown
-      ? `<g transform="translate(55 ${104-stemH})"><circle r="14" fill="#e8617a"/><circle r="9" fill="#ff8fa0"/><circle r="4" fill="#c43c5a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cx="0" cy="-6" rx="7" ry="9" fill="#8fcf5a"/><circle cy="-2" r="4" fill="#e8617a"/></g>`,
-    daisy: grown
-      ? `<g transform="translate(55 ${104-stemH})">${Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="-13" rx="4" ry="9" fill="#fff" transform="rotate(${i*45})"/>`).join("")}<circle r="6" fill="#f0c43a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><circle cy="-6" r="7" fill="#8fcf5a"/><circle cy="-4" r="3" fill="#f0c43a"/></g>`,
-    fern: grown
-      ? `<g transform="translate(55 ${104-stemH})"><path d="M0 0 C-2 -20 -14 -36 -8 -50" stroke="#2f7a3c" stroke-width="3" fill="none"/>${[-12,-22,-32,-42].map((y,i)=>`<ellipse cx="${-8-i}" cy="${y}" rx="10" ry="4" fill="#57a34a" transform="rotate(-30 ${-8} ${y})"/><ellipse cx="${8+i}" cy="${y+4}" rx="10" ry="4" fill="#3f8f4b" transform="rotate(30 ${8} ${y+4})"/>`).join("")}</g>`
-      : `<g transform="translate(55 ${104-stemH})"><path d="M0 0 C0 -16 6 -22 4 -28" stroke="#2f7a3c" stroke-width="3" fill="none"/><ellipse cx="-6" cy="-12" rx="7" ry="3" fill="#8fcf5a"/></g>`,
-    lily: grown
-      ? `<g transform="translate(55 ${104-stemH})"><path d="M0 4 C-18 -6 -8 -28 0 -30 C8 -28 18 -6 0 4Z" fill="#f4e9ff"/><path d="M-8 -8 C-16 -18 -4 -28 0 -18" fill="#e3c7f5"/><path d="M8 -8 C16 -18 4 -28 0 -18" fill="#e3c7f5"/><circle cy="-6" r="3" fill="#f0c43a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cy="-8" rx="6" ry="10" fill="#8fcf5a"/></g>`,
-    lavender: grown
-      ? `<g transform="translate(55 ${104-stemH})">${[-8,0,8].map(x=>`<g transform="translate(${x} 0)"><line x1="0" y1="0" x2="0" y2="-40" stroke="#2f7a3c" stroke-width="2"/>${[-18,-24,-30,-36].map(y=>`<circle cx="0" cy="${y}" r="3.5" fill="#8b6cc9"/>`).join("")}</g>`).join("")}</g>`
-      : `<g transform="translate(55 ${104-stemH})"><line x1="0" y1="0" x2="0" y2="-20" stroke="#2f7a3c" stroke-width="2"/><circle cy="-22" r="4" fill="#b9a4e0"/></g>`,
-    water: grown
-      ? `<g transform="translate(55 ${104-stemH})"><ellipse cx="0" cy="8" rx="28" ry="8" fill="#8ec6e8" opacity=".7"/><circle cx="-8" cy="-4" r="10" fill="#67b37a"/><circle cx="8" cy="-4" r="10" fill="#3f8f4b"/><circle cx="0" cy="-12" r="10" fill="#57a34a"/><circle cy="-4" r="4" fill="#f0c43a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cy="8" rx="20" ry="6" fill="#8ec6e8" opacity=".6"/><circle cy="-4" r="7" fill="#8fcf5a"/></g>`,
-    tree: grown
-      ? `<g transform="translate(55 ${104-stemH})"><rect x="-4" y="-10" width="8" height="22" rx="2" fill="#8a5a32"/><circle cx="-12" cy="-18" r="14" fill="#2f7a3c"/><circle cx="12" cy="-18" r="14" fill="#3f8f4b"/><circle cx="0" cy="-30" r="14" fill="#57a34a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><rect x="-3" y="-4" width="6" height="14" rx="2" fill="#8a5a32"/><circle cy="-12" r="10" fill="#8fcf5a"/></g>`,
-    marigold: grown
-      ? `<g transform="translate(55 ${104-stemH})">${Array.from({length:10},(_,i)=>`<ellipse cx="0" cy="-13" rx="4" ry="10" fill="#f08a1a" transform="rotate(${i*36})"/>`).join("")}<circle r="6" fill="#f0c43a"/></g>`
-      : `<g transform="translate(55 ${104-stemH})"><ellipse cy="-7" rx="7" ry="9" fill="#8fcf5a"/><circle cy="-3" r="4" fill="#f08a1a"/></g>`
-  };
-  return `<svg viewBox="0 0 110 118" ${grey} aria-hidden="true">${stem}${leafs}${heads[kind]||heads.daisy}</svg>`;
-}
-function treeSVG(pct){
-  const grown = pct >= 30;
-  return `<svg viewBox="0 0 160 160" aria-hidden="true">
-    <ellipse cx="80" cy="148" rx="46" ry="8" fill="rgba(53,88,42,.18)"/>
-    <rect x="72" y="90" width="16" height="58" rx="4" fill="#8a5a32"/>
-    <circle cx="54" cy="90" r="${grown?28:18}" fill="#2f7a3c"/>
-    <circle cx="106" cy="90" r="${grown?28:18}" fill="#3f8f4b"/>
-    <circle cx="80" cy="64" r="${grown?32:20}" fill="#57a34a"/>
-    ${pct>=30?`<circle cx="64" cy="78" r="4" fill="#e8617a"/><circle cx="98" cy="70" r="4" fill="#f0c43a"/><circle cx="80" cy="54" r="4" fill="#e8617a"/>`:""}
-  </svg>`;
-}
 
 /* Progress: 5 different questions marked 做对了 bloom a topic (fewer if the bank is smaller).
    做错了 on a question that was right lowers it again. There is no manual 我学会了 button any more (removed 2026-12-01);
@@ -2795,7 +2732,7 @@ window.CloudSitePin = { key: PARENT_KEY, verify: function(pin){ const r = unlock
   <script>window.GARDEN_VIDEO_BASES = ["videos/"]; window.GARDEN_VIDEO_MANIFEST = "manifest_p4.json"; window.GARDEN_WATCH_KEY = "anna-garden.p4.watched.v1";  // 四年级 explainer videos: videos/p4/ in this repo</script>
   <script src="assets/lessons.js?v=20261128a"></script>
   <script src="assets/plants-data.js?v=20261129a"></script>
-  <script src="assets/plants.js?v=20261129a"></script>
+  <script src="assets/plants.js?v=20261215f"></script>
   <script>bootGarden();</script>
 <!-- garden-practice-js:end -->
 </body>

@@ -1,5 +1,5 @@
 /* 种植类别（安安花园 / 小树）：每个年级种一类植物，每个知识点对应一种真实植物。
-   - 已学会：花盆里换成这种植物的照片；点花盆打开植物卡（照片 + 介绍 + 照片来源）。
+   - 已学会：花盆里仍是画出来的花；点花盆打开植物卡（照片 + 介绍 + 照片来源）。
    - 还没学会 / 补充提高：标出“会种出什么”。
    资料：window.PLANTS_DATA（assets/plants-data.js）。不改任何进度数据。 */
 (function () {
@@ -72,8 +72,6 @@
       var n = nm(P, L), lab = b.querySelector(".pl-name");
       if (!lab) { lab = document.createElement("span"); lab.className = "pl-name"; var tag = b.querySelector(".tag"); b.insertBefore(lab, tag ? tag.nextSibling : null); }
       if (st === "c") {
-        var pl = b.querySelector(".plant");
-        if (pl && !pl.querySelector(".pl-photo")) pl.innerHTML = '<img class="pl-photo" src="' + esc(P.p.img) + '" alt="' + esc(n) + '" loading="lazy" decoding="async">';
         lab.textContent = (EMO[P.g] || "🌱") + " " + n; b.title = fill(t.aria, { n: n });
       } else { lab.textContent = "🌱 " + n; b.title = fill(t.tip, { n: n }); }
     });
