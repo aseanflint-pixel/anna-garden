@@ -12,6 +12,10 @@
     zh: {
       "lang.label": "界面语言", "lang.zh": "中文", "lang.en": "English", "lang.cnOnly": "华文页面只用中文",
       "student.name": "孩子",
+      "visit.h": "知识花园",
+      "visit.lead": "新加坡小学一到六年级的学习诊断。内容对照小学课程。家长看得到哪些知识点还不够稳。",
+      "visit.cta": "免费体验",
+      "visit.next": "用 Google 登录，选一个年级，就可以开始。",
       "page.title": "知识花园", "page.grade": "小学四年级 · P4", "page.grade5": "小学五年级 · P5", "grade.p4": "四年级", "grade.p5": "五年级", "grade.p6": "六年级", "page.grade6": "小学六年级 · P6", "grade.p1": "一年级", "grade.p2": "二年级", "grade.p3": "三年级", "page.grade1": "小学一年级 · P1", "page.grade2": "小学二年级 · P2", "page.grade3": "小学三年级 · P3", "aria.grade": "选年级",
       "aria.tabs": "学科", "aria.garden": "知识花园", "aria.close": "关闭", "aria.stars": "{n} 颗星", "aria.plot": "{name}，{status}",
       "aria.importFile": "选择进度文件", "aria.lang": "界面语言",
@@ -82,6 +86,10 @@
     en: {
       "lang.label": "Language", "lang.zh": "中文", "lang.en": "English", "lang.cnOnly": "华文页面只用中文",
       "student.name": "your child",
+      "visit.h": "Knowledge garden",
+      "visit.lead": "A learning check for Singapore Primary 1 to 6. It follows the primary syllabus, and parents can see which points are still shaky.",
+      "visit.cta": "Try it free",
+      "visit.next": "Sign in with Google, pick a year, and start.",
       "page.title": "Knowledge Garden", "page.grade": "Primary 4 · P4", "page.grade5": "Primary 5 · P5", "grade.p4": "Primary 4", "grade.p5": "Primary 5", "grade.p6": "Primary 6", "page.grade6": "Primary 6 · P6", "grade.p1": "Primary 1", "grade.p2": "Primary 2", "grade.p3": "Primary 3", "page.grade1": "Primary 1 · P1", "page.grade2": "Primary 2 · P2", "page.grade3": "Primary 3 · P3", "aria.grade": "Choose the year",
       "aria.tabs": "Subjects", "aria.garden": "Knowledge garden", "aria.close": "Close", "aria.stars": "{n} stars", "aria.stars_one": "1 star", "aria.plot": "{name}, {status}",
       "aria.importFile": "Choose a progress file", "aria.lang": "Language",
@@ -173,8 +181,18 @@
   };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+  /* A saved 中文 / English choice wins. With no choice, a zh* browser starts in Chinese.
+     Any other browser also stays Chinese until the parent taps English. */
   function chosen() {
-    try { var v = localStorage.getItem(LANG_KEY); return v === "en" ? "en" : "zh"; } catch (e) { return "zh"; }
+    try {
+      var v = localStorage.getItem(LANG_KEY);
+      if (v === "en" || v === "zh") return v;
+    } catch (e) {}
+    try {
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < list.length; i++) if (/^zh/i.test(String(list[i] || ""))) return "zh";
+    } catch (e2) {}
+    return "zh";
   }
   var pageSubject = null;              // subject of the page on screen (set by the garden)
   function isCn(sid) { return !!CN_SUBJECTS[sid]; }

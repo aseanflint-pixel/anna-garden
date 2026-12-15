@@ -204,6 +204,21 @@ body.modal-open{overflow:hidden}
 .grade-switch a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff8e6;text-decoration:none}
 .grade-switch a[aria-current="page"]{background:#f0c43a;color:#3d2a04;box-shadow:0 2px 0 #c49216}
 .grade-switch a:focus-visible{outline:3px solid #fffef6;outline-offset:2px}
+.visit{width:min(1180px,100%);margin:0 auto;padding:12px 16px 0}
+.visit-card{background:#fffef6;border:1px solid rgba(53,88,42,.14);border-radius:20px;padding:14px 16px 12px}
+.visit-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;color:#35582a}
+.visit h2{font-size:1.45rem;line-height:1.2;color:#24361f;margin:2px 0 6px}
+.visit-lead{font-weight:700;line-height:1.45;color:#2c3a2e}
+.visit-cta{display:flex;align-items:center;justify-content:center;width:min(280px,100%);min-height:52px;margin-top:12px;border-radius:999px;background:#35582a;color:#fffef6;font-weight:800;font-size:1.05rem}
+.visit-cta:hover{filter:brightness(1.08)}
+.visit-cta:focus-visible{outline:3px solid #f0c43a;outline-offset:2px}
+.visit-next{margin-top:8px;font-size:.88rem;font-weight:700;color:#35582a}
+.visit[hidden]{display:none !important}
+@media (max-width:860px){
+  .visit{padding:8px 10px 0}
+  .visit h2{font-size:1.3rem}
+  .visit-cta{width:100%}
+}
 </style>
 <script>/* 四年级 / 五年级: remember the last grade on this device (own key; progress keys untouched) */
 (function(){ var K = "anna-garden.grade.v1", here = "P4";
@@ -215,11 +230,11 @@ body.modal-open{overflow:hidden}
   <link rel="stylesheet" href="assets/practice.css">
   <link rel="stylesheet" href="assets/plants.css?v=20261129a">
   <link rel="stylesheet" href="assets/lessons.css?v=20261128a">
-  <script src="assets/i18n.js?v=fb8f428e"></script>
+  <script src="assets/i18n.js?v=20261215e"></script>
 <!-- garden-practice-css:end -->
 <!-- cloud-login:start (cloud login hooks; see assets/cloud/README.md) -->
 <script src="assets/cloud/cloud-config.js?v=20261201h"></script>
-<script src="assets/cloud/cloud.js?v=20261215d"></script>
+<script src="assets/cloud/cloud.js?v=20261215e"></script>
 <!-- cloud-login:end -->
 <link rel="stylesheet" href="assets/feedback/feedback.css?v=20261215c">
 <script src="assets/feedback/feedback.js?v=20261215c"></script>
@@ -227,6 +242,47 @@ body.modal-open{overflow:hidden}
 
 </head>
 <body>
+  <section class="visit" id="visit">
+    <div class="visit-card">
+      <p class="visit-kicker">Bloomastery</p>
+      <h2 data-i18n="visit.h">知识花园</h2>
+      <p class="visit-lead" data-i18n="visit.lead">新加坡小学一到六年级的学习诊断。内容对照小学课程。家长看得到哪些知识点还不够稳。</p>
+      <button type="button" class="visit-cta" id="visit-cta" data-i18n="visit.cta">免费体验</button>
+      <p class="visit-next" data-i18n="visit.next">用 Google 登录，选一个年级，就可以开始。</p>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var card = document.getElementById("visit");
+    var btn = document.getElementById("visit-cta");
+    var FLAG = "anna-garden.pick-grade";
+    function signed() { return !!(window.CloudAuth && CloudAuth.signedIn && CloudAuth.signedIn()); }
+    function sync() { if (!card) return; var hide = signed(); if (card.hidden !== hide) card.hidden = hide; }
+    function revealGrade() {
+      try {
+        if (sessionStorage.getItem(FLAG) !== "1" || !signed()) return;
+        var sheet = document.querySelector(".cloud-sheet");
+        if (sheet && !sheet.hidden) return;
+        sessionStorage.removeItem(FLAG);
+        var g = document.querySelector(".grade-switch");
+        if (g && g.scrollIntoView) g.scrollIntoView({ block: "nearest" });
+      } catch (e) {}
+    }
+    function openStart() {
+      try { sessionStorage.setItem(FLAG, "1"); } catch (e) {}
+      if (signed()) { revealGrade(); return; }
+      if (window.CloudAuth && CloudAuth.open) { CloudAuth.open("up"); return; }
+      window.addEventListener("bloom:ready", function once() {
+        window.removeEventListener("bloom:ready", once);
+        if (window.CloudAuth && CloudAuth.open && !signed()) CloudAuth.open("up");
+      });
+    }
+    if (btn) btn.addEventListener("click", openStart);
+    window.addEventListener("bloom:ready", function () { sync(); revealGrade(); });
+    window.addEventListener("bloom:student", function () { sync(); revealGrade(); });
+    if (window.MutationObserver) new MutationObserver(function () { sync(); revealGrade(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  })();
+  </script>
   <div class="save-bar" id="save-bar">
     <span class="brand-logo"><img class="brand-full" src="assets/brand/bloomastery-logo-compact-dark.svg" alt="Bloomastery" width="153" height="34"><img class="brand-mark" src="assets/brand/bloomastery-mark-dark.svg" alt="Bloomastery" width="34" height="34"><span class="sr-only">Bloomastery</span></span>
     <div class="lang-slot" data-lang-slot="1"></div>

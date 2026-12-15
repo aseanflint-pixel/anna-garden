@@ -45,4 +45,6 @@ on conflict (user_id) do nothing;
 
 She opens `https://bloomastery.com/admin.html` and signs in. The functions `admin_overview` and `admin_feedback` raise `not admin` for every other account. The page shows account counts, sign-ups per day, how many children did the ladder, weak skills as counts only (no child names), and feedback with the account email.
 
+Sign-up source (“where did you hear about us?”) is stored on the account as `raw_user_meta_data.source` and `source_other`. No new table. Counts appear on the admin page only after `migrations/20261215183000_signup_source.sql` has been run. That file replaces `admin_overview` and adds a `sources` list of `{source, n}`. It does not return emails, the free-text answer, or child rows. Run `20261215120000_admin.sql` first if that one is not in the database yet.
+
 `parent.html?demo=1` draws two sample children in the browser only. It does not write to the database. Add `&lang=en` for English.
