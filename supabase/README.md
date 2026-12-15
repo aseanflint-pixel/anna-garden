@@ -31,4 +31,18 @@ Registration and login are the existing Supabase email, magic-link and Google fl
 
 The P3 garden ladder (摸底卷) stores each attempt in `diagnostic_results` under the storage key `anna-garden.p3.placement.v1`. That key is already a diagnostic row, so it needs no new table. A skill is mastered only when the hard step is passed.
 
+## Admin console
+
+`admin.html` is not linked from the garden. It stays empty until Jessica runs `migrations/20261215120000_admin.sql` in the SQL editor (this repo does not apply it). That file also creates `public.feedback` if the earlier feedback migration has not been run. It does not change the live `students_limit` or `*_touch` triggers.
+
+Then, still in the SQL editor, insert her login. Parents cannot do this themselves:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'HER_EMAIL'
+on conflict (user_id) do nothing;
+```
+
+She opens `https://bloomastery.com/admin.html` and signs in. The functions `admin_overview` and `admin_feedback` raise `not admin` for every other account. The page shows account counts, sign-ups per day, how many children did the ladder, weak skills as counts only (no child names), and feedback with the account email.
+
 `parent.html?demo=1` draws two sample children in the browser only. It does not write to the database. Add `&lang=en` for English.

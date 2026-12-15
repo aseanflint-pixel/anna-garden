@@ -403,7 +403,7 @@
       "del.bodyG": "会永久删除这个账号、所有孩子档案和云端进度，不能恢复。这台设备上的记录会保留。请在下面输入「删除」。", "cb.in": "✅ 已经登录！", "cb.fail": "登录没有完成。可以回到网站再试一次。", "cb.back": "正在回到网站…",
       "pin.upH": "同步家长 PIN", "pin.upBody": "这台设备设过家长 PIN，账号里还没有。输入这个 PIN 确认后，它会成为账号的家长 PIN，在所有登录这个账号的设备和两个学习网站上通用。", "pin.upBtn": "确认并同步", "pin.later": "以后再说", "pin.label": "家长 PIN（4 位数字）", "pin.wrong": "PIN 不对。还可以试 {n} 次。", "pin.wait": "错太多次了，请 {m} 分钟后再试。", "pin.synced": "家长 PIN 已同步到账号", "pin.loaded": "已载入账号的家长 PIN", "pin.syncLabel": "把新的家长 PIN 同步到账号", "pin.localOnly": "没有确认账号密码：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。",
       "legal.privacy": "隐私声明", "legal.terms": "使用条款", "pin.gH": "用 Google 确认家长身份", "pin.gBody": "新的家长 PIN 现在只在这台设备上有效。要让它在所有设备上通用，请用家长的 Google 账号（{email}）重新验证一次，并在 {m} 分钟内完成。", "pin.gBtn": "用 Google 验证", "pin.gLater": "先只用在这台设备", "pin.gLocal": "没有用 Google 验证：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。", "pin.gWrong": "验证用的不是原来的家长账号，新 PIN 没有同步。", "pin.gLate": "Google 验证超过 {m} 分钟，新 PIN 没有同步。请在「我是家长」里再重设一次。", "pin.gStale": "没有完成新的 Google 验证，新 PIN 没有同步。请在「我是家长」里再重设一次。",
-      "e.mailfail": "确认邮件没有发出去。请稍后再试；如果一直这样，请联系网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
+      "e.mailfail": "确认邮件没有发出去。请稍后再试；如果一直这样，请联系网站管理员。", "e.redirect": "邮件里的返回地址还没开通。请把这个情况告诉网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
       "up.h": "用邮箱注册", "up.btn": "注册", "up.toIn": "已经有账号？去登录",
       "up.consent": "我是孩子的家长或监护人。这里只保存学习进度和孩子的小名，不用填真名。",
       "up.sent": "确认邮件已发到 {email}。请打开邮件，点里面的链接，然后回来登录。", "up.sentH": "📬 去邮箱确认", "up.resend": "没收到？重新发送", "up.resent": "已重新发送。",
@@ -436,7 +436,7 @@
       "del.bodyG": "This permanently deletes the account, every child profile and all cloud progress. It can't be undone. Records on this device are kept. Type DELETE below.", "cb.in": "✅ You're logged in!", "cb.fail": "Login didn't finish. Go back to the site and try again.", "cb.back": "Going back to the site…",
       "pin.upH": "Sync the parent PIN", "pin.upBody": "This device has a parent PIN and the account has none yet. Enter it to confirm; it then becomes the account's parent PIN on every device logged in to this account and on both learning sites.", "pin.upBtn": "Confirm and sync", "pin.later": "Not now", "pin.label": "Parent PIN (4 digits)", "pin.wrong": "Wrong PIN. {n} tries left.", "pin.wait": "Too many tries. Please wait {m} minutes.", "pin.synced": "Parent PIN synced to the account", "pin.loaded": "The account's parent PIN is now on this device", "pin.syncLabel": "Sync the new parent PIN to the account", "pin.localOnly": "Account password not confirmed: the new PIN only works on this device and is replaced by the account's PIN next time.",
       "legal.privacy": "Privacy notice", "legal.terms": "Terms of use", "pin.gH": "Confirm with Google", "pin.gBody": "The new parent PIN only works on this device for now. To use it on every device, sign in again with the parent's Google account ({email}) within {m} minutes.", "pin.gBtn": "Verify with Google", "pin.gLater": "Use it on this device only", "pin.gLocal": "Not verified with Google: the new PIN only works on this device and is replaced by the account's PIN next time.", "pin.gWrong": "That was not the same parent account, so the new PIN was not synced.", "pin.gLate": "The Google check took longer than {m} minutes, so the new PIN was not synced. Please reset it again under I'm the parent.", "pin.gStale": "No new Google sign-in was completed, so the new PIN was not synced. Please reset it again under I'm the parent.",
-      "e.mailfail": "The confirmation email could not be sent. Please try again later; if it keeps happening, contact the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
+      "e.mailfail": "The confirmation email could not be sent. Please try again later; if it keeps happening, contact the site owner.", "e.redirect": "The return address in the email isn't allowed yet. Please tell the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
       "up.h": "Sign up with email", "up.btn": "Sign up", "up.toIn": "Have an account? Log in",
       "up.consent": "I am the child's parent or guardian. Only learning progress and a nickname are saved; no real names.",
       "up.sent": "We sent a confirmation email to {email}. Open it, tap the link, then come back and log in.", "up.sentH": "📬 Check your email", "up.resend": "Didn't get it? Send again", "up.resent": "Sent again.",
@@ -484,6 +484,8 @@
     if (/not authorized|email_address_not_authorized/.test(m)) return T("e.notauth");
     if (/invalid.*email|email_address_invalid|validate email/.test(m)) return T("e.email");
     if (/failed to fetch|network|load failed|fetch/.test(m)) return T("e.net");
+    if (/students_limit|at most 10|maximum of 10|too many children|child profiles/.test(m)) return T("kid.max");
+    if (/redirect/.test(m)) return T("e.redirect");
     return T("e.generic", { m: (e && e.message) || String(e) });
   }
 
@@ -520,7 +522,7 @@
   }
   function injectCss() {
     if (document.querySelector("link[data-cloud-css]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261201h"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261215c"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
   }
   function makeClient() {
     if (typeof window.__CLOUD_CLIENT_FACTORY__ === "function") return window.__CLOUD_CLIENT_FACTORY__(SB_URL, SB_KEY);   // tests only
@@ -682,6 +684,7 @@
       lsDel(K_BASE); hasBase = false;
     }
     state.student = s; writeBind({ uid: u.id, sid: s.id, nick: s.nickname });
+    try { window.dispatchEvent(new CustomEvent("bloom:student")); } catch (e) {}
     if (cleared) { closeSheet(); await syncNow(true, true); reloading = true; location.reload(); return; }   // the page still holds the other child's record in memory
     setChip();
     var n = hasBase ? 0 : localSummary();
@@ -701,6 +704,7 @@
     closeSheet();
     await syncNow(true, true);
     await pinSync();
+    try { window.dispatchEvent(new CustomEvent("bloom:student")); } catch (e) {}
   }
   async function logout() {
     var ok = state.student ? await syncNow(false) : true;
@@ -925,7 +929,7 @@
     var keep = {}; sheet.querySelectorAll("input[name]").forEach(function (i) { keep[i.name] = i.type === "checkbox" ? i.checked : i.value; });
     var card = "<div class=\"cloud-card\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + esc(T("title")) + "\">" +
       (AUTH_PAGE ? "" : "<button type=\"button\" class=\"cloud-x\" data-act=\"close\" aria-label=\"" + esc(T("close")) + "\">×</button>") +
-      "<div class=\"cloud-head\">" + esc(T("title")) + "</div><div class=\"cloud-body\">" + body() +
+      "<div class=\"cloud-head\">" + esc(T("title")) + "</div><div class=\"cloud-body\">" + authLang() + body() +
       (msg ? "<p class=\"cloud-msg" + (msgOk ? " ok" : "") + "\" role=\"alert\">" + esc(msg) + "</p>" : "") + legalLinks() + "</div></div>";
     sheet.innerHTML = (AUTH_PAGE ? "" : "<div class=\"cloud-backdrop\" data-act=\"close\"></div>") + card;
     sheet.querySelectorAll("input[name]").forEach(function (i) { if (keep[i.name] !== undefined) { if (i.type === "checkbox") i.checked = keep[i.name]; else i.value = keep[i.name]; } });
@@ -1095,7 +1099,21 @@
   /* ---------- start ---------- */
   function relang() { setChip(); refreshBanner(); if (sheet && !sheet.hidden) renderSheet(); }
   document.addEventListener("garden:lang", relang);
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang]")) setTimeout(relang, 0); });
+  function authLang() {
+    if (!AUTH_PAGE) return "";
+    var en = lang() === "en";
+    return "<div class=\"cloud-lang\" role=\"group\"><button type=\"button\" data-lang=\"zh\" aria-pressed=\"" + (!en) + "\">中文</button><button type=\"button\" data-lang=\"en\" aria-pressed=\"" + en + "\">English</button></div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-lang]");
+    if (!b) return;
+    if (!window.GardenI18n) {
+      var v = b.getAttribute("data-lang") === "en" ? "en" : "zh";
+      try { localStorage.setItem("anna-garden.lang.v1", v); } catch (err) {}
+      document.documentElement.lang = v === "en" ? "en" : "zh-Hans";
+    }
+    setTimeout(relang, 0);
+  });
   // subject tabs change html[lang] without a garden:lang event (华文 pages stay Chinese); keep the banner with the language on screen
   if (window.MutationObserver) new MutationObserver(relang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.addEventListener("online", function () { syncNow(false); if (user() && state.student) pinSync(); });

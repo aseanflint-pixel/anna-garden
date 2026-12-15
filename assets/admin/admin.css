@@ -1,0 +1,28 @@
+:root{--ink:#3d2a14;--soft:#6b5640;--line:#e6dcc2;--paper:#fffef6;--green:#2f5d34;--gold:#f0c43a;--gold-ink:#3d2a04}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito","Quicksand","Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;background:linear-gradient(180deg,#efe6d4,#f7f1e4);color:var(--ink);line-height:1.45;padding-bottom:32px}
+header{position:sticky;top:0;z-index:3;background:#3d2a14;color:#fff8e6;padding:12px}
+.bar{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;flex:1}
+.lang-toggle{display:inline-flex;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.5)}
+.lang-toggle button{font:inherit;font-weight:800;font-size:.85rem;padding:6px 10px;border:0;background:transparent;color:#fff8e6;cursor:pointer;min-height:36px}
+.lang-toggle button[aria-pressed="true"]{background:#fffef6;color:#3d2a04}
+main{width:min(720px,calc(100% - 20px));margin:12px auto}
+h1{font-size:1.35rem;margin:0 0 8px}
+.lead{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.stat{background:var(--paper);border-radius:16px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.4rem}
+.stat span{color:var(--soft);font-size:.78rem}
+.card{background:var(--paper);border-radius:18px;padding:14px 12px;margin:0 0 12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.bar-row{display:grid;grid-template-columns:6.2em 1fr 2.2em;gap:6px;align-items:center;margin:4px 0;font-size:.85rem}
+.track{height:10px;border-radius:999px;background:#efe6d4;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:.75rem}
+.msg{white-space:pre-wrap}
+button.pri{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--gold);color:var(--gold-ink);font:inherit;font-weight:800;cursor:pointer}
+.note{color:var(--soft);font-size:.85rem}
