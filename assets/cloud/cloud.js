@@ -411,7 +411,7 @@
       "back": "← 返回", "close": "关闭", "cancel": "取消", "ok": "好的",
       "acct.h": "我的账号", "acct.kid": "正在学习", "acct.switch": "换一个孩子", "acct.sync": "立即同步", "acct.last": "上次同步：{t}", "acct.never": "还没同步",
       "acct.out": "退出登录", "acct.del": "删除账号和云端数据", "acct.shared": "同一个账号也能在另一个学习网站登录。",
-      "kid.h": "谁在这台设备上学习？", "kid.add": "＋ 添加孩子", "kid.name": "孩子的小名（不用真名）", "kid.save": "保存", "kid.none": "还没有孩子档案，先添加一个吧。", "kid.keep": "这台设备上已有的练习记录会在下一步并入这个孩子，不会丢掉。", "kid.max": "最多 10 个孩子档案。", "acct.dash": "家长看板",
+      "kid.h": "谁在这台设备上学习？", "kid.add": "＋ 添加孩子", "kid.name": "孩子的名字", "kid.save": "保存", "kid.none": "还没有孩子档案，先添加一个吧。", "kid.keep": "这台设备上已有的练习记录会在下一步并入这个孩子，不会丢掉。", "kid.max": "最多 10 个孩子档案。", "acct.dash": "家长看板",
       "merge.h": "这台设备上已有学习记录", "merge.body": "这里有 {n} 个知识点的记录还没上云。要并入「{nick}」的云端进度吗？两边都会保留，同一题取更好的成绩。",
       "merge.yes": "合并（推荐）", "merge.no": "不合并，只用云端进度", "merge.noNote": "不合并时，本机记录会另存一份备份，不会删掉。",
       "out.unsaved": "还有记录没上传（可能没联网）。现在退出，本机记录会留在这台设备上。仍要退出吗？", "out.done": "已退出。进度都在云端，下次登录就回来。",
@@ -422,7 +422,7 @@
       "toast.loaded": "☁️ 已载入云端进度", "toast.newer": "另一台设备有新进度。", "toast.reload": "刷新", "toast.in": "登录成功", "toast.kid": "现在是「{nick}」在学习",
       "e.cred": "邮箱或密码不对。", "e.unconfirmed": "这个邮箱还没确认。请先去邮箱点确认链接。", "e.exists": "这个邮箱已经注册过了，请直接登录。", "e.weak": "密码太简单了，请至少 8 位，最好有字母和数字。",
       "e.rate": "邮件发得太频繁了，请过一会儿（最长一小时）再试，或联系网站管理员。", "e.notauth": "这个邮箱暂时收不到确认邮件：网站还没开通对外发信，目前只能发给网站管理员的邮箱。请联系网站管理员，或改用 Google 登录（如果已开通）。", "e.email": "请填写正确的邮箱。",
-      "e.pwlen": "密码至少 8 位。", "e.pwsame": "两次密码不一样。", "e.consent": "请先勾选家长确认。", "e.net": "连不上服务器，请检查网络后再试。", "e.generic": "出错了：{m}", "e.word": "请输入「删除」。", "e.kid": "请填写小名（最多 20 个字）。"
+      "e.pwlen": "密码至少 8 位。", "e.pwsame": "两次密码不一样。", "e.consent": "请先勾选家长确认。", "e.net": "连不上服务器，请检查网络后再试。", "e.generic": "出错了：{m}", "e.word": "请输入「删除」。", "e.kid": "请填写名字（最多 20 个字）。"
     },
     en: {
       "chip.out": "☁️ Log in", "chip.in": "☁️ {nick}", "chip.inNoKid": "☁️ Signed in", "chip.sync": "Syncing…", "chip.off": "Offline",
@@ -444,7 +444,7 @@
       "back": "← Back", "close": "Close", "cancel": "Cancel", "ok": "OK",
       "acct.h": "My account", "acct.kid": "Learning now", "acct.switch": "Switch child", "acct.sync": "Sync now", "acct.last": "Last sync: {t}", "acct.never": "Not synced yet",
       "acct.out": "Log out", "acct.del": "Delete account and cloud data", "acct.shared": "The same account also works on the other learning site.",
-      "kid.h": "Who is learning on this device?", "kid.add": "+ Add a child", "kid.name": "Child's nickname (no real name)", "kid.save": "Save", "kid.none": "No child profile yet. Add one first.", "kid.keep": "Practice already saved on this device is merged into this child in the next step, so it is not lost.", "kid.max": "Up to 10 child profiles.", "acct.dash": "Parent dashboard",
+      "kid.h": "Who is learning on this device?", "kid.add": "+ Add a child", "kid.name": "Child's name", "kid.save": "Save", "kid.none": "No child profile yet. Add one first.", "kid.keep": "Practice already saved on this device is merged into this child in the next step, so it is not lost.", "kid.max": "Up to 10 child profiles.", "acct.dash": "Parent dashboard",
       "merge.h": "This device already has progress", "merge.body": "There are records for {n} topics here that aren't in the cloud yet. Add them to {nick}'s cloud progress? Both are kept; for the same question the better result wins.",
       "merge.yes": "Merge (recommended)", "merge.no": "Don't merge, use the cloud only", "merge.noNote": "If you don't merge, this device's records are kept as a backup copy, not deleted.",
       "out.unsaved": "Some records haven't been uploaded yet (maybe offline). If you log out now they stay on this device. Log out anyway?", "out.done": "Logged out. Your progress is in the cloud and comes back when you log in.",
@@ -455,7 +455,7 @@
       "toast.loaded": "☁️ Cloud progress loaded", "toast.newer": "Another device has newer progress.", "toast.reload": "Refresh", "toast.in": "Logged in", "toast.kid": "{nick} is learning now",
       "e.cred": "Wrong email or password.", "e.unconfirmed": "This email isn't confirmed yet. Tap the link in the confirmation email first.", "e.exists": "This email already has an account. Please log in.", "e.weak": "That password is too weak. Use 8+ characters with letters and numbers.",
       "e.rate": "Too many emails. Please try again a bit later (up to an hour) or contact the site owner.", "e.notauth": "This address can't get emails from the site yet (it can only email its owner for now). Please contact the site owner, or use Google login if it is available.", "e.email": "Please enter a valid email.",
-      "e.pwlen": "The password needs 8+ characters.", "e.pwsame": "The two passwords are different.", "e.consent": "Please tick the parent box first.", "e.net": "Can't reach the server. Check the connection and try again.", "e.generic": "Something went wrong: {m}", "e.word": "Please type DELETE.", "e.kid": "Please enter a nickname (up to 20 characters)."
+      "e.pwlen": "The password needs 8+ characters.", "e.pwsame": "The two passwords are different.", "e.consent": "Please tick the parent box first.", "e.net": "Can't reach the server. Check the connection and try again.", "e.generic": "Something went wrong: {m}", "e.word": "Please type DELETE.", "e.kid": "Please enter a name (up to 20 characters)."
     }
   };
   var THEME_TX = {

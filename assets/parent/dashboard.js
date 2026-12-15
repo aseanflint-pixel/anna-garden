@@ -28,7 +28,7 @@
       loadFail: "暂时读不到这个账号的记录。请检查网络后再试。",
       retry: "再试一次",
       noKidsTitle: "还没有孩子",
-      noKids: "先在账号里加一个小名。这台设备上已有的练习，添加时可以选择合并，不会丢掉。",
+      noKids: "先在账号里加一个名字。这台设备上已有的练习，添加时可以选择合并，不会丢掉。",
       addChild: "添加孩子",
       empty: "还没有练习记录。可以先做小学三年级的花园阶梯，做完这里就会出现每一项走到哪一阶。",
     },
@@ -56,7 +56,7 @@
       loadFail: "This account's records can't be read right now. Check the connection and try again.",
       retry: "Try again",
       noKidsTitle: "No child yet",
-      noKids: "Add a nickname on the account. Practice already on this device can be merged in, so it is not lost.",
+      noKids: "Add a name on the account. Practice already on this device can be merged in, so it is not lost.",
       addChild: "Add a child",
       empty: "No practice yet. The Primary 3 garden ladder is a good first step. When it is finished, each skill's step shows up here.",
     }
