@@ -24,9 +24,13 @@
       loginTitle: "请先登录家长账号",
       loginBody: "看板只显示这个账号下孩子的练习、摸底测试和开花记录。",
       login: "登录",
-      empty: "这个孩子还没有练习记录。做几道题之后，薄弱的知识点会出现在这里。",
       loading: "正在读取…",
-      noKids: "还没有孩子档案。先在花园里添加一个小名。"
+      loadFail: "暂时读不到这个账号的记录。请检查网络后再试。",
+      retry: "再试一次",
+      noKidsTitle: "还没有孩子",
+      noKids: "先在账号里加一个小名。这台设备上已有的练习，添加时可以选择合并，不会丢掉。",
+      addChild: "添加孩子",
+      empty: "还没有练习记录。可以先做小学三年级的花园阶梯，做完这里就会出现每一项走到哪一阶。",
     },
     en: {
       title: "Parent dashboard", back: "Back to the garden", sample: "Sample data, for previewing the dashboard. Not a real child's record.",
@@ -48,9 +52,13 @@
       loginTitle: "Log in with the parent account",
       loginBody: "The dashboard shows only the practice, check-ups and blooms of children on this account.",
       login: "Log in",
-      empty: "This child has no practice yet. After a few questions, the weak topics show up here.",
       loading: "Loading…",
-      noKids: "No child profile yet. Add a nickname in the garden first."
+      loadFail: "This account's records can't be read right now. Check the connection and try again.",
+      retry: "Try again",
+      noKidsTitle: "No child yet",
+      noKids: "Add a nickname on the account. Practice already on this device can be merged in, so it is not lost.",
+      addChild: "Add a child",
+      empty: "No practice yet. The Primary 3 garden ladder is a good first step. When it is finished, each skill's step shows up here.",
     }
   };
   function lang() {
@@ -127,7 +135,8 @@
     });
     var place = renderPlacement(idx);
     if (!report.attemptCount) {
-      return place + (place ? "" : "<h1>" + esc(child.avatar || "🌱") + " " + esc(child.nickname) + "</h1>") + (place ? "" : "<section class=\"card\"><p class=\"empty\">" + esc(T("empty")) + "</p></section>");
+      return "<h1>" + esc((child.avatar || "🌱") + " " + child.nickname) + "</h1>" + place +
+        "<section class=\"card\"><p class=\"empty\">" + esc(T("empty")) + "</p><p><a href=\"p3.html#ladder\">" + esc(T("ladderAgain")) + "</a></p></section>";
     }
     var next = Core.nextStep(report);
     var html = place;
@@ -199,7 +208,18 @@
       return;
     }
     if (state.mode === "loading") { root.innerHTML = html + "<p class=\"lead\">" + esc(T("loading")) + "</p>"; return; }
-    if (!state.children.length) { root.innerHTML = html + "<section class=\"card\"><p>" + esc(T("noKids")) + "</p></section>"; return; }
+    if (state.mode === "error") {
+      root.innerHTML = html + "<section class=\"card gate-card\"><p>" + esc(T("loadFail")) + "</p><button type=\"button\" id=\"dash-retry\">" + esc(T("retry")) + "</button></section>";
+      var retry = document.getElementById("dash-retry");
+      if (retry) retry.onclick = function () { bootLive().catch(function () { state.mode = "error"; shell(); }); };
+      return;
+    }
+    if (!state.children.length) {
+      root.innerHTML = html + "<section class=\"card gate-card\"><h1>" + esc(T("noKidsTitle")) + "</h1><p>" + esc(T("noKids")) + "</p><button type=\"button\" id=\"dash-add\">" + esc(T("addChild")) + "</button></section>";
+      var add = document.getElementById("dash-add");
+      if (add) add.onclick = function () { if (window.CloudAuth && CloudAuth.open) CloudAuth.open("kids"); };
+      return;
+    }
     html += "<div class=\"kids\" role=\"group\">" + state.children.map(function (c) {
       return "<button type=\"button\" class=\"kid\" data-child=\"" + esc(c.id) + "\" aria-pressed=\"" + (c.id === state.childId) + "\">" + esc((c.avatar || "🌱") + " " + c.nickname) + "</button>";
     }).join("") + "</div>";
@@ -223,15 +243,31 @@
     shell();
   }
 
+  function localPlacement(sid) {
+    var bind = null;
+    try { bind = JSON.parse(localStorage.getItem("anna-garden.cloud.bind.v1") || "null"); } catch (e) {}
+    if (bind && bind.sid && bind.sid !== sid) return [];
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || !/\.placement\.v1$/.test(k)) continue;
+        var o = JSON.parse(localStorage.getItem(k) || "null");
+        if (o && o.kind === "placement") out.push({ storage_key: k, data: o });
+      }
+    } catch (e2) {}
+    return out;
+  }
   async function loadChild(sid) {
     var client = window.CloudAuth && CloudAuth.client && CloudAuth.client();
     if (!client) return;
     state.mode = "loading";
     shell();
     var prog = await client.from("progress").select("kp_id,subject,grade,mastered,score,answered,data").eq("student_id", sid).limit(2000);
-    var diag = await client.from("diagnostic_results").select("grade,attempts,last_at,data").eq("student_id", sid);
-    if (prog.error) { state.mode = "ready"; state.report = Core.summarise({ topics: state.topicIndex, progress: [] }); state.checkups = []; shell(); return; }
-    state.report = Core.summarise({ topics: state.topicIndex, progress: prog.data || [], diagnostics: diag.data || [] });
+    var diag = await client.from("diagnostic_results").select("grade,attempts,last_at,data,storage_key").eq("student_id", sid);
+    if (prog.error) { state.mode = "ready"; state.report = Core.summarise({ topics: state.topicIndex, progress: [], diagnostics: localPlacement(sid) }); state.checkups = []; shell(); return; }
+    var rows = (diag.data || []).concat(localPlacement(sid));
+    state.report = Core.summarise({ topics: state.topicIndex, progress: prog.data || [], diagnostics: rows });
     state.checkups = state.report.checkups || [];
     state.mode = "ready";
     shell();
@@ -243,6 +279,7 @@
     if (!auth.signedIn || !auth.signedIn()) { state.mode = "login"; shell(); return; }
     var client = auth.client();
     var kids = await client.from("students").select("id,nickname,avatar,created_at").order("created_at");
+    if (kids.error) { state.mode = "error"; state.children = []; shell(); return; }
     state.children = kids.data || [];
     state.childId = state.children.length ? state.children[0].id : null;
     if (!state.childId) { state.mode = "ready"; shell(); return; }
@@ -260,6 +297,10 @@
     state.mode = "loading";
     shell();
     window.addEventListener("bloom:ready", function () { bootLive().catch(function () { state.mode = "login"; shell(); }); });
+    window.addEventListener("bloom:student", function () {
+      if (new URLSearchParams(location.search).get("demo") === "1") return;
+      bootLive().catch(function () { state.mode = "login"; shell(); });
+    });
     if (window.CloudAuth && CloudAuth.ready && CloudAuth.ready()) bootLive().catch(function () { state.mode = "login"; shell(); });
   }
   document.addEventListener("garden:lang", function () { if (state.mode !== "loading") shell(); });

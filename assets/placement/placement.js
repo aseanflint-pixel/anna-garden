@@ -77,12 +77,7 @@
   function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var st = load();
   function bank() { return window.PRACTICE_BANK || { questions: [], byTopic: {} }; }
-  function isAuto(q) {
-    if (!q) return false;
-    if (q.mode === "choice" || q.mode === "exact") return true;
-    if (q.mode === "multi") return !(q.parts || []).some(function (p) { return p.kind === "parent"; });
-    return false;
-  }
+  function isAuto(q) { return !!(q && (q.mode === "choice" || q.mode === "exact")); }
   function usedIds(run) {
     var u = {};
     Object.keys(run.skills || {}).forEach(function (id) {
@@ -118,7 +113,7 @@
     return null;
   }
 
-  var view = "home", lastBeat = null;
+  var view = "home", lastBeat = null, lastSnap = null;
   function box() { return document.querySelector("#modal"); }
   function close() {
     var b = box(); if (!b) return;
@@ -228,7 +223,7 @@
     question();
   }
   function resultView(snap) {
-    view = "r";
+    view = "r"; lastSnap = snap;
     var skills = snap.skills || [];
     var bloom = skills.filter(function (s) { return s.reached === "hard"; });
     var water = skills.filter(function (s) { return s.reached !== "hard"; });
@@ -246,7 +241,7 @@
     shell(h);
   }
   function onClick(e) {
-    if (e.target.closest("[data-lang]")) { setTimeout(function () { if (view === "q") question(); else if (view === "r") return; else home(); }, 0); return; }
+    if (e.target.closest("[data-lang]")) return;
     if (e.target.closest("[data-ladder-close]")) { close(); return; }
     var past = e.target.closest("[data-ladder-past]");
     if (past) { resultView(st.attempts[Number(past.getAttribute("data-ladder-past"))]); return; }
@@ -292,6 +287,11 @@
   }
   document.addEventListener("garden:lang", function () {
     var b = document.getElementById("btn-ladder"); if (b) b.textContent = T("btn");
+    var modal = box();
+    if (!modal || modal.hidden) return;
+    if (view === "q") question();
+    else if (view === "r" && lastSnap) resultView(lastSnap);
+    else home();
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();

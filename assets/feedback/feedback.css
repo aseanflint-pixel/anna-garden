@@ -1,4 +1,4 @@
-.bloom-fb-btn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;min-height:44px;padding:8px 14px;border:0;border-radius:999px;background:#f0c43a;color:#3d2a04;font:inherit;font-weight:800;box-shadow:0 3px 0 #c49216;cursor:pointer}
+.bloom-fb-btn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(78px + env(safe-area-inset-bottom));z-index:45;min-height:44px;padding:8px 14px;border:0;border-radius:999px;background:#f0c43a;color:#3d2a04;font:inherit;font-weight:800;box-shadow:0 3px 0 #c49216;cursor:pointer}
 .bloom-fb{position:fixed;inset:0;z-index:12000;display:flex;align-items:flex-end;justify-content:center;font-family:"Nunito","Quicksand","Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
 .bloom-fb[hidden]{display:none}
 .bloom-fb-back{position:absolute;inset:0;background:rgba(20,16,8,.5)}
