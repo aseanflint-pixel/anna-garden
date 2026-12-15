@@ -9,6 +9,9 @@
       fail: "读不到管理数据。如果迁移还没在数据库里运行，这里会是空的。",
       parents: "家长账号", children: "孩子", placed: "做过阶梯的孩子",
       signups: "近 30 天注册", none: "还没有。",
+      sources: "注册来源", sourcesWait: "来源人数要等新的 SQL 在数据库里运行之后才有。这里只显示人数。",
+      src_xhs: "小红书", src_friend: "朋友推荐", src_school: "学校或老师", src_search: "搜索引擎",
+      src_meta: "Facebook / Instagram", src_whatsapp: "WhatsApp 群", src_other: "其他", src_skip: "先不填", src_unset: "还没填",
       weak: "各项还没到最高阶的人数",
       weakMeta: "{stuck} 人未学会 · 共 {n} 人",
       feedback: "家长反馈",
@@ -21,6 +24,9 @@
       fail: "The admin figures could not be read. They stay empty until the migration has been run.",
       parents: "Parent accounts", children: "Children", placed: "Children who did the ladder",
       signups: "Sign-ups, last 30 days", none: "None yet.",
+      sources: "Where sign-ups came from", sourcesWait: "Source counts appear after the new SQL has been run. Only counts are shown.",
+      src_xhs: "Xiaohongshu", src_friend: "A friend", src_school: "School or teacher", src_search: "A search engine",
+      src_meta: "Facebook or Instagram", src_whatsapp: "A WhatsApp group", src_other: "Other", src_skip: "Skipped", src_unset: "Not answered",
       weak: "Pupils who have not reached the top step",
       weakMeta: "{stuck} not mastered · {n} pupils",
       feedback: "Parent feedback",
@@ -78,7 +84,7 @@
       var w = Math.round(100 * (d.n || 0) / max);
       return "<div class=\"bar-row\"><span>" + esc(d.day) + "</span><div class=\"track\"><i style=\"width:" + w + "%\"></i></div><b>" + (d.n || 0) + "</b></div>";
     }).join("") : "<p class=\"note\">" + esc(T("none")) + "</p>";
-    html += "</section><section class=\"card\"><h2>" + esc(T("weak")) + "</h2>";
+    html += "</section>" + sourceCard(o.sources) + "<section class=\"card\"><h2>" + esc(T("weak")) + "</h2>";
     html += weak.length ? "<table><tbody>" + weak.map(function (s) {
       var stuck = (s.pupils || 0) - (s.mastered || 0);
       return "<tr><td><b>" + esc(topicName(s.topic_id)) + "</b><div class=\"note\">" + esc(T("weakMeta", { stuck: stuck, n: s.pupils })) + "</div></td></tr>";
@@ -89,6 +95,22 @@
     }).join("") + "</tbody></table>" : "<p class=\"note\">" + esc(T("none")) + "</p>";
     html += "</section>";
     root.innerHTML = html;
+  }
+  function sourceName(code) {
+    var key = "src_" + (code || "unset");
+    var pack = TX[lang()] || TX.zh;
+    return pack[key] || code || pack.src_unset;
+  }
+  function sourceCard(rows) {
+    var html = "<section class=\"card\"><h2>" + esc(T("sources")) + "</h2>";
+    if (!Array.isArray(rows)) return html + "<p class=\"note\">" + esc(T("sourcesWait")) + "</p></section>";
+    if (!rows.length) return html + "<p class=\"note\">" + esc(T("none")) + "</p></section>";
+    var max = rows.reduce(function (n, d) { return Math.max(n, d.n || 0); }, 1);
+    html += rows.map(function (d) {
+      var w = Math.round(100 * (d.n || 0) / max);
+      return "<div class=\"bar-row source\"><span>" + esc(sourceName(d.source)) + "</span><div class=\"track\"><i style=\"width:" + w + "%\"></i></div><b>" + (Number(d.n) || 0) + "</b></div>";
+    }).join("");
+    return html + "</section>";
   }
   function denied(err) {
     var m = String((err && err.code) || "") + " " + String((err && err.message) || "");

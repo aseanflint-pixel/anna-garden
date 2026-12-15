@@ -56,6 +56,14 @@ html.cloud-open,html.cloud-open body{overflow:hidden}
 .cloud-page .cloud-card{margin:6vh auto 0;border-radius:24px;max-height:none;animation:none}
 /* Google button (shown only when Google login is switched on in Supabase) and the "or" divider */
 .cloud-btn.google{background:#fff;color:#1f1f1f;border:1px solid #747775;box-shadow:none;gap:10px;font-weight:700}
+.cloud-btn.google.google-main{min-height:58px;font-size:1.08rem;border:2px solid #1f1f1f;box-shadow:0 3px 0 #dadce0}
+.cloud-subh{margin:14px 0 8px;font-size:1rem}
+.cloud-source{border:0;margin:2px 0 12px;padding:0}
+.cloud-source legend{font-weight:800;font-size:1rem;padding:0}
+.cloud-opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.95rem;line-height:1.35}
+.cloud-opt input{width:22px;height:22px;flex:0 0 auto;margin-top:0;accent-color:var(--c-acc)}
+.cloud-source .cloud-other{display:none;margin-top:8px}
+.cloud-source:has(input[value="other"]:checked) .cloud-other{display:block}
 .cloud-btn.google::before{content:"";width:20px;height:20px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z'/%3E%3Cpath fill='%23FBBC05' d='M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z'/%3E%3C/svg%3E")}
 .cloud-or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--c-ink);opacity:.6;font-size:.9rem}
 .cloud-or::before,.cloud-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}

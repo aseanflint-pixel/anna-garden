@@ -404,7 +404,10 @@
       "pin.upH": "同步家长 PIN", "pin.upBody": "这台设备设过家长 PIN，账号里还没有。输入这个 PIN 确认后，它会成为账号的家长 PIN，在所有登录这个账号的设备和两个学习网站上通用。", "pin.upBtn": "确认并同步", "pin.later": "以后再说", "pin.label": "家长 PIN（4 位数字）", "pin.wrong": "PIN 不对。还可以试 {n} 次。", "pin.wait": "错太多次了，请 {m} 分钟后再试。", "pin.synced": "家长 PIN 已同步到账号", "pin.loaded": "已载入账号的家长 PIN", "pin.syncLabel": "把新的家长 PIN 同步到账号", "pin.localOnly": "没有确认账号密码：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。",
       "legal.privacy": "隐私声明", "legal.terms": "使用条款", "pin.gH": "用 Google 确认家长身份", "pin.gBody": "新的家长 PIN 现在只在这台设备上有效。要让它在所有设备上通用，请用家长的 Google 账号（{email}）重新验证一次，并在 {m} 分钟内完成。", "pin.gBtn": "用 Google 验证", "pin.gLater": "先只用在这台设备", "pin.gLocal": "没有用 Google 验证：新 PIN 只在这台设备上有效，下次打开会换回账号的家长 PIN。", "pin.gWrong": "验证用的不是原来的家长账号，新 PIN 没有同步。", "pin.gLate": "Google 验证超过 {m} 分钟，新 PIN 没有同步。请在「我是家长」里再重设一次。", "pin.gStale": "没有完成新的 Google 验证，新 PIN 没有同步。请在「我是家长」里再重设一次。",
       "e.mailfail": "确认邮件没有发出去。请稍后再试；如果一直这样，请联系网站管理员。", "e.redirect": "邮件里的返回地址还没开通。请把这个情况告诉网站管理员。", "e.wait": "操作太快了，请等 {s} 秒再试。", "e.google": "Google 登录还没开通，请先用邮箱登录。",
+      "start.h": "免费体验", "start.note": "用 Google 账号开始。选一个年级，点进去就可以做。",
       "up.h": "用邮箱注册", "up.btn": "注册", "up.toIn": "已经有账号？去登录",
+      "src.h": "你从哪里知道我们？", "src.opt": "可以不选。选过或跳过以后，不会再问。", "src.skip": "先不填", "src.save": "保存",
+      "src.xhs": "小红书", "src.friend": "朋友推荐", "src.school": "学校或老师", "src.search": "搜索引擎", "src.meta": "Facebook / Instagram", "src.whatsapp": "WhatsApp 群", "src.other": "其他", "src.otherPh": "可以写几个字（选填）",
       "up.consent": "我是孩子的家长或监护人。这里只保存学习进度和孩子的小名，不用填真名。",
       "up.sent": "确认邮件已发到 {email}。请打开邮件，点里面的链接，然后回来登录。", "up.sentH": "📬 去邮箱确认", "up.resend": "没收到？重新发送", "up.resent": "已重新发送。",
       "fp.h": "忘记密码", "fp.note": "填写注册邮箱，我们会发一个链接，点开就能设新密码。", "fp.btn": "发送重设链接", "fp.sent": "如果这个邮箱注册过，重设链接已经发过去了。请查收邮件（也看看垃圾邮件）。",
@@ -422,7 +425,7 @@
       "toast.loaded": "☁️ 已载入云端进度", "toast.newer": "另一台设备有新进度。", "toast.reload": "刷新", "toast.in": "登录成功", "toast.kid": "现在是「{nick}」在学习",
       "e.cred": "邮箱或密码不对。", "e.unconfirmed": "这个邮箱还没确认。请先去邮箱点确认链接。", "e.exists": "这个邮箱已经注册过了，请直接登录。", "e.weak": "密码太简单了，请至少 8 位，最好有字母和数字。",
       "e.rate": "邮件发得太频繁了，请过一会儿（最长一小时）再试，或联系网站管理员。", "e.notauth": "这个邮箱暂时收不到确认邮件：网站还没开通对外发信，目前只能发给网站管理员的邮箱。请联系网站管理员，或改用 Google 登录（如果已开通）。", "e.email": "请填写正确的邮箱。",
-      "e.pwlen": "密码至少 8 位。", "e.pwsame": "两次密码不一样。", "e.consent": "请先勾选家长确认。", "e.net": "连不上服务器，请检查网络后再试。", "e.generic": "出错了：{m}", "e.word": "请输入「删除」。", "e.kid": "请填写名字（最多 20 个字）。"
+      "e.pwlen": "密码至少 8 位。", "e.pwsame": "两次密码不一样。", "e.consent": "请先勾选家长确认。", "e.net": "连不上服务器，请检查网络后再试。", "e.generic": "出错了：{m}", "e.word": "请输入「删除」。", "e.kid": "请填写名字（最多 20 个字）。", "e.source": "请选一项，或点「先不填」。"
     },
     en: {
       "chip.out": "☁️ Log in", "chip.in": "☁️ {nick}", "chip.inNoKid": "☁️ Signed in", "chip.sync": "Syncing…", "chip.off": "Offline",
@@ -437,7 +440,10 @@
       "pin.upH": "Sync the parent PIN", "pin.upBody": "This device has a parent PIN and the account has none yet. Enter it to confirm; it then becomes the account's parent PIN on every device logged in to this account and on both learning sites.", "pin.upBtn": "Confirm and sync", "pin.later": "Not now", "pin.label": "Parent PIN (4 digits)", "pin.wrong": "Wrong PIN. {n} tries left.", "pin.wait": "Too many tries. Please wait {m} minutes.", "pin.synced": "Parent PIN synced to the account", "pin.loaded": "The account's parent PIN is now on this device", "pin.syncLabel": "Sync the new parent PIN to the account", "pin.localOnly": "Account password not confirmed: the new PIN only works on this device and is replaced by the account's PIN next time.",
       "legal.privacy": "Privacy notice", "legal.terms": "Terms of use", "pin.gH": "Confirm with Google", "pin.gBody": "The new parent PIN only works on this device for now. To use it on every device, sign in again with the parent's Google account ({email}) within {m} minutes.", "pin.gBtn": "Verify with Google", "pin.gLater": "Use it on this device only", "pin.gLocal": "Not verified with Google: the new PIN only works on this device and is replaced by the account's PIN next time.", "pin.gWrong": "That was not the same parent account, so the new PIN was not synced.", "pin.gLate": "The Google check took longer than {m} minutes, so the new PIN was not synced. Please reset it again under I'm the parent.", "pin.gStale": "No new Google sign-in was completed, so the new PIN was not synced. Please reset it again under I'm the parent.",
       "e.mailfail": "The confirmation email could not be sent. Please try again later; if it keeps happening, contact the site owner.", "e.redirect": "The return address in the email isn't allowed yet. Please tell the site owner.", "e.wait": "Too fast. Please wait {s} seconds and try again.", "e.google": "Google login isn't switched on yet. Please use email.",
+      "start.h": "Try it free", "start.note": "Start with Google. Pick a year, then open a topic.",
       "up.h": "Sign up with email", "up.btn": "Sign up", "up.toIn": "Have an account? Log in",
+      "src.h": "How did you hear about us?", "src.opt": "You can skip this. Once you answer or skip, it is not asked again.", "src.skip": "Skip", "src.save": "Save",
+      "src.xhs": "Xiaohongshu", "src.friend": "A friend", "src.school": "School or teacher", "src.search": "A search engine", "src.meta": "Facebook or Instagram", "src.whatsapp": "A WhatsApp group", "src.other": "Other", "src.otherPh": "A few words (optional)",
       "up.consent": "I am the child's parent or guardian. Only learning progress and a nickname are saved; no real names.",
       "up.sent": "We sent a confirmation email to {email}. Open it, tap the link, then come back and log in.", "up.sentH": "📬 Check your email", "up.resend": "Didn't get it? Send again", "up.resent": "Sent again.",
       "fp.h": "Forgot password", "fp.note": "Enter your email. We'll send a link to set a new password.", "fp.btn": "Send reset link", "fp.sent": "If this email has an account, a reset link is on its way. Check your inbox (and spam).",
@@ -455,7 +461,7 @@
       "toast.loaded": "☁️ Cloud progress loaded", "toast.newer": "Another device has newer progress.", "toast.reload": "Refresh", "toast.in": "Logged in", "toast.kid": "{nick} is learning now",
       "e.cred": "Wrong email or password.", "e.unconfirmed": "This email isn't confirmed yet. Tap the link in the confirmation email first.", "e.exists": "This email already has an account. Please log in.", "e.weak": "That password is too weak. Use 8+ characters with letters and numbers.",
       "e.rate": "Too many emails. Please try again a bit later (up to an hour) or contact the site owner.", "e.notauth": "This address can't get emails from the site yet (it can only email its owner for now). Please contact the site owner, or use Google login if it is available.", "e.email": "Please enter a valid email.",
-      "e.pwlen": "The password needs 8+ characters.", "e.pwsame": "The two passwords are different.", "e.consent": "Please tick the parent box first.", "e.net": "Can't reach the server. Check the connection and try again.", "e.generic": "Something went wrong: {m}", "e.word": "Please type DELETE.", "e.kid": "Please enter a name (up to 20 characters)."
+      "e.pwlen": "The password needs 8+ characters.", "e.pwsame": "The two passwords are different.", "e.consent": "Please tick the parent box first.", "e.net": "Can't reach the server. Check the connection and try again.", "e.generic": "Something went wrong: {m}", "e.word": "Please type DELETE.", "e.kid": "Please enter a name (up to 20 characters).", "e.source": "Choose one, or tap Skip."
     }
   };
   var THEME_TX = {
@@ -522,7 +528,7 @@
   }
   function injectCss() {
     if (document.querySelector("link[data-cloud-css]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261215c"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DIR + "cloud.css?v=20261215e"; l.setAttribute("data-cloud-css", "1"); document.head.appendChild(l);
   }
   function makeClient() {
     if (typeof window.__CLOUD_CLIENT_FACTORY__ === "function") return window.__CLOUD_CLIENT_FACTORY__(SB_URL, SB_KEY);   // tests only
@@ -635,13 +641,39 @@
     try { var x = new URL(r.u); return x.origin === location.origin ? x.href : null; } catch (e) { return null; }
   }
   function consented(u) { return !!(u && u.user_metadata && u.user_metadata.parent_consent_at); }
+  var SOURCE_OK = { xhs: 1, friend: 1, school: 1, search: 1, meta: 1, whatsapp: 1, other: 1, skip: 1 };
+  function sourceSet(u) { var s = u && u.user_metadata && u.user_metadata.source; return !!(s && SOURCE_OK[s]); }
+  function sourceOtherText() { var t = val("source_other"); return t ? String(t).slice(0, 80) : ""; }
+  async function writeSource(code, other) {
+    var data = { source: code, source_other: code === "other" ? other : "" };
+    var r = await client.auth.updateUser({ data: data });
+    if (r.error) throw r.error;
+    if (r.data && r.data.user && state.session) state.session = Object.assign({}, state.session, { user: r.data.user });
+    else {
+      var s = await client.auth.getSession();
+      if (s.data && s.data.session) state.session = s.data.session;
+    }
+  }
   function noPassword(u) { var p = u && u.app_metadata && u.app_metadata.providers; return !!(p && p.length && p.indexOf("email") < 0); }
   /* links to privacy.html / terms.html at the site root, only where the site config says the pages exist (anna-garden, Lu t142u) */
   function legalLinks() {
-    if (!C.LEGAL_LINKS || ["in", "up", "consent", "account", "ml"].indexOf(view) < 0) return "";
+    if (!C.LEGAL_LINKS || ["in", "up", "consent", "account", "ml", "source"].indexOf(view) < 0) return "";
     return "<p class=\"cloud-legal\"><a href=\"" + esc(ROOT + "privacy.html") + "\" target=\"_blank\" rel=\"noopener\">" + esc(T("legal.privacy")) + "</a> · <a href=\"" + esc(ROOT + "terms.html") + "\" target=\"_blank\" rel=\"noopener\">" + esc(T("legal.terms")) + "</a></p>";
   }
-  function googleBlock() { return googleOn ? btn("google", T("g.btn"), "google") + "<div class=\"cloud-or\"><span>" + esc(T("or")) + "</span></div>" : ""; }
+  function googleBlock() { return googleOn ? btn("google", T("g.btn"), "google google-main") + "<div class=\"cloud-or\"><span>" + esc(T("or")) + "</span></div>" : ""; }
+  function sourceFields() {
+    var codes = ["xhs", "friend", "school", "search", "meta", "whatsapp", "other"];
+    var radios = codes.map(function (c) {
+      return "<label class=\"cloud-opt\"><input type=\"radio\" name=\"source\" value=\"" + c + "\"><span>" + esc(T("src." + c)) + "</span></label>";
+    }).join("");
+    return "<fieldset class=\"cloud-source\"><legend>" + esc(T("src.h")) + "</legend><p class=\"cloud-small\">" + esc(T("src.opt")) + "</p>" + radios +
+      "<label class=\"cloud-f cloud-other\"><span>" + esc(T("src.otherPh")) + "</span><input name=\"source_other\" type=\"text\" maxlength=\"80\" autocomplete=\"off\"></label></fieldset>";
+  }
+  function pickedSource(blankIsSkip) {
+    var c = val("source");
+    if (!c) return blankIsSkip ? "skip" : "";
+    return SOURCE_OK[c] && c !== "skip" ? c : "";
+  }
 
   /* ---------- account flow ---------- */
   async function loadStudents() {
@@ -656,6 +688,7 @@
   }
   async function afterSignIn(fromLoad) {
     if (!consented(user())) { openSheet("consent"); setChip(); return; }   // first login by Google or email link (or an account made before consent was recorded)
+    if (!sourceSet(user())) { openSheet("source"); setChip(); return; }   // asked once; an answer or a skip is stored on the account and not asked again
     try { await loadStudents(); } catch (e) { state.status = "offline"; setChip(); return; }
     var u = user(), bind = readBind(), pick = null;
     if (bind && bind.uid === u.id) pick = state.students.filter(function (s) { return s.id === bind.sid; })[0] || null;
@@ -853,7 +886,7 @@
     if (el) el.innerHTML = bannerMarkup();
   }
   function banner() {
-    if (AUTH_PAGE || window.BLOOM_PAGE || user() || /^#(p=|diag|parent)/.test(location.hash)) return;
+    if (AUTH_PAGE || window.BLOOM_PAGE || user() || document.getElementById("visit") || /^#(p=|diag|parent)/.test(location.hash)) return;
     var b = jget(K_BANNER); if (b && b.until > Date.now()) return;
     var el = document.createElement("div"); el.className = "cloud-banner"; el.setAttribute("data-cloud-theme", THEME); el.setAttribute("role", "status");
     el.innerHTML = bannerMarkup();
@@ -888,7 +921,7 @@
   function body() {
     var u = user(), a = viewArg || {};
     switch (view) {
-      case "in": return "<h3>" + esc(T("in.h")) + "</h3><p class=\"cloud-note\">" + esc(T("sub.in")) + "</p>" + googleBlock() + field("email", T("email"), "email", "email") + field("pw", T("pw"), "password", "current-password") +
+      case "in": return langRow() + "<h3>" + esc(T("in.h")) + "</h3>" + (googleOn ? "<p class=\"cloud-note\">" + esc(T("start.note")) + "</p>" : "<p class=\"cloud-note\">" + esc(T("sub.in")) + "</p>") + googleBlock() + field("email", T("email"), "email", "email") + field("pw", T("pw"), "password", "current-password") +
         btn("signin", T("in.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-ml", T("in.magic")) + link("go-up", T("in.toUp")) + link("go-fp", T("in.forgot")) + "</div>";
       case "ml": return "<h3>" + esc(T("ml.h")) + "</h3><p class=\"cloud-note\">" + esc(T("ml.note")) + "</p>" + field("email", T("email"), "email", "email") + btn("magic", T("ml.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("back")) + "</div>";
       case "consent": return "<h3>" + esc(T("cs.h")) + "</h3><p class=\"cloud-note\">" + esc(T("cs.body")) + "</p><p class=\"cloud-email\">" + esc(u ? u.email : "") + "</p>" +
@@ -898,8 +931,10 @@
       case "pin-g": return "<h3>" + esc(T("pin.gH")) + "</h3><p class=\"cloud-note\">" + esc(T("pin.gBody", { email: u ? u.email : "", m: REAUTH_MIN })) + "</p>" +
         btn("pin-g-go", T("pin.gBtn"), "primary") + "<div class=\"cloud-links\">" + link("pin-g-later", T("pin.gLater")) + "</div>";
       case "setpw": return "<h3>" + esc(T("acct.setpw")) + "</h3>" + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") + btn("setpw-ok", T("rec.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-acct", T("cancel")) + "</div>";
-      case "up": return "<h3>" + esc(T("up.h")) + "</h3>" + googleBlock() + field("email", T("email"), "email", "email") + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") +
-        "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("signup", T("up.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("up.toIn")) + "</div>";
+      case "up": return langRow() + "<h3>" + esc(T(googleOn ? "start.h" : "up.h")) + "</h3>" + (googleOn ? "<p class=\"cloud-note\">" + esc(T("start.note")) + "</p>" : "") + googleBlock() +
+        (googleOn ? "<h3 class=\"cloud-subh\">" + esc(T("up.h")) + "</h3>" : "") + field("email", T("email"), "email", "email") + field("pw", T("pw.new"), "password", "new-password", " minlength=\"8\"") + field("pw2", T("pw2"), "password", "new-password", " minlength=\"8\"") +
+        sourceFields() + "<label class=\"cloud-check\"><input type=\"checkbox\" name=\"consent\"><span>" + esc(T("up.consent")) + "</span></label>" + btn("signup", T("up.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("up.toIn")) + "</div>";
+      case "source": return langRow() + sourceFields() + btn("source-ok", T("src.save"), "primary") + "<div class=\"cloud-links\">" + link("source-skip", T("src.skip")) + "</div>";
       case "sent": return "<h3>" + esc(T("up.sentH")) + "</h3><p class=\"cloud-note\">" + esc(T("up.sent", { email: a.email || "" })) + "</p>" + btn("go-in", T("in.btn"), "primary") + "<div class=\"cloud-links\">" + link("resend", T("up.resend")) + "</div>";
       case "fp": return "<h3>" + esc(T("fp.h")) + "</h3><p class=\"cloud-note\">" + esc(T("fp.note")) + "</p>" + field("email", T("email"), "email", "email") + btn("forgot", T("fp.btn"), "primary") + "<div class=\"cloud-links\">" + link("go-in", T("back")) + "</div>";
       case "kids": return "<h3>" + esc(T("kid.h")) + "</h3>" + (state.students.length ? kidList() : "<p class=\"cloud-note\">" + esc(T("kid.none")) + "</p><p class=\"cloud-note\">" + esc(T("kid.keep")) + "</p>") +
@@ -926,13 +961,13 @@
   }
   function renderSheet() {
     if (!sheet) return;
-    var keep = {}; sheet.querySelectorAll("input[name]").forEach(function (i) { keep[i.name] = i.type === "checkbox" ? i.checked : i.value; });
+    var keep = {}, radios = {}; sheet.querySelectorAll("input[name]").forEach(function (i) { if (i.type === "radio") { if (i.checked) radios[i.name] = i.value; } else keep[i.name] = i.type === "checkbox" ? i.checked : i.value; });
     var card = "<div class=\"cloud-card\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + esc(T("title")) + "\">" +
-      (AUTH_PAGE ? "" : "<button type=\"button\" class=\"cloud-x\" data-act=\"close\" aria-label=\"" + esc(T("close")) + "\">×</button>") +
+      (AUTH_PAGE || view === "source" ? "" : "<button type=\"button\" class=\"cloud-x\" data-act=\"close\" aria-label=\"" + esc(T("close")) + "\">×</button>") +
       "<div class=\"cloud-head\">" + esc(T("title")) + "</div><div class=\"cloud-body\">" + authLang() + body() +
       (msg ? "<p class=\"cloud-msg" + (msgOk ? " ok" : "") + "\" role=\"alert\">" + esc(msg) + "</p>" : "") + legalLinks() + "</div></div>";
     sheet.innerHTML = (AUTH_PAGE ? "" : "<div class=\"cloud-backdrop\" data-act=\"close\"></div>") + card;
-    sheet.querySelectorAll("input[name]").forEach(function (i) { if (keep[i.name] !== undefined) { if (i.type === "checkbox") i.checked = keep[i.name]; else i.value = keep[i.name]; } });
+    sheet.querySelectorAll("input[name]").forEach(function (i) { if (i.type === "radio") { if (radios[i.name] === i.value) i.checked = true; } else if (keep[i.name] !== undefined) { if (i.type === "checkbox") i.checked = keep[i.name]; else i.value = keep[i.name]; } });
     if (focusedView !== view) { focusedView = view; var f = sheet.querySelector("input:not([type=checkbox])"); if (f && !f.value && !AUTH_PAGE) setTimeout(function () { if (document.activeElement === document.body || !document.activeElement) try { f.focus({ preventScroll: true }); } catch (e) {} }, 40); }
   }
   function renderSheetIfOpen() { if (sheet && !sheet.hidden && view === "account") renderSheet(); }
@@ -949,11 +984,17 @@
     renderSheet();
   }
   function closeSheet() { if (sheet) { sheet.hidden = true; sheet.innerHTML = ""; } view = null; focusedView = null; msg = ""; document.documentElement.classList.remove("cloud-open"); }
-  function val(n) { var i = sheet && sheet.querySelector("[name=\"" + n + "\"]"); return i ? (i.type === "checkbox" ? i.checked : String(i.value || "").trim()) : ""; }
+  function val(n) {
+    var list = sheet ? sheet.querySelectorAll("[name=\"" + n + "\"]") : [];
+    if (!list.length) return "";
+    var i = list[0];
+    if (i.type === "radio") { for (var k = 0; k < list.length; k++) if (list[k].checked) return list[k].value; return ""; }
+    return i.type === "checkbox" ? i.checked : String(i.value || "").trim();
+  }
   function say(m, ok) { msg = m || ""; msgOk = !!ok; renderSheet(); }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
   async function run(fn) { if (busy) return; busy = true; renderSheet(); try { await fn(); } catch (e) { msg = errText(e); msgOk = false; } busy = false; if (sheet && !sheet.hidden) renderSheet(); }
-  function doClose() { if (view === "pin-g") { lsDel(K_PINPEND); closeSheet(); toast(T("pin.gLocal")); return; } if (view === "parent" || view === "pc-go") return finishParent("cancel"); if (view === "merge" || view === "consent") return; closeSheet(); }
+  function doClose() { if (view === "pin-g") { lsDel(K_PINPEND); closeSheet(); toast(T("pin.gLocal")); return; } if (view === "parent" || view === "pc-go") return finishParent("cancel"); if (view === "merge" || view === "consent" || view === "source") return; closeSheet(); }
   function onSheetClick(e) {
     var eye = e.target.closest && e.target.closest("[data-eye]");
     if (eye) { var i = sheet.querySelector("[name=\"" + eye.dataset.eye + "\"]"); var show = i.type === "password"; i.type = show ? "text" : "password"; eye.textContent = T(show ? "hide" : "show"); return; }
@@ -1018,6 +1059,15 @@
       if (state.session && !consented(state.session.user) && r.data && r.data.user) state.session = Object.assign({}, state.session, { user: r.data.user });
       closeSheet(); await afterSignIn(false);
     });
+    if (act === "source-ok") return run(async function () {
+      var code = pickedSource(false); if (!code) throw F(T("e.source"));
+      await writeSource(code, sourceOtherText());
+      closeSheet(); await afterSignIn(false);
+    });
+    if (act === "source-skip") return run(async function () {
+      await writeSource("skip", "");
+      closeSheet(); await afterSignIn(false);
+    });
     if (act === "consent-no") return run(async function () {
       try { await client.auth.signOut({ scope: "local" }); } catch (e) {}
       state.session = null; state.student = null; setChip(); closeSheet();
@@ -1041,7 +1091,9 @@
       if (pw.length < 8) throw F(T("e.pwlen"));
       if (pw !== val("pw2")) throw F(T("e.pwsame"));
       if (!val("consent")) throw F(T("e.consent"));
-      var r = await client.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: mailUrl("signup"), data: { parent_consent_at: new Date().toISOString() } } });
+      var src = pickedSource(true);
+      var meta = { parent_consent_at: new Date().toISOString(), source: src, source_other: src === "other" ? sourceOtherText() : "" };
+      var r = await client.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: mailUrl("signup"), data: meta } });
       if (r.error) throw r.error;
       if (r.data && r.data.user && Array.isArray(r.data.user.identities) && r.data.user.identities.length === 0) throw F(T("e.exists"));   // Supabase hides existing accounts this way
       if (r.data && r.data.session) { state.session = r.data.session; state.ready = true; setChip(); closeSheet(); await afterSignIn(false); return; }   // projects without email confirmation
@@ -1101,9 +1153,13 @@
   document.addEventListener("garden:lang", relang);
   function authLang() {
     if (!AUTH_PAGE) return "";
+    return sheetLang();
+  }
+  function sheetLang() {
     var en = lang() === "en";
     return "<div class=\"cloud-lang\" role=\"group\"><button type=\"button\" data-lang=\"zh\" aria-pressed=\"" + (!en) + "\">中文</button><button type=\"button\" data-lang=\"en\" aria-pressed=\"" + en + "\">English</button></div>";
   }
+  function langRow() { return AUTH_PAGE ? "" : sheetLang(); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-lang]");
     if (!b) return;
