@@ -7,16 +7,18 @@
 .pl-hint{display:block;font-size:9.5px;font-weight:700;color:#2f6b1f;opacity:.8;margin-top:1px}
 .seed-item .pl-chip{display:block;font-size:10.5px;font-weight:700;color:#2f6b1f;margin-top:2px}
 .pl-line{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:#f2f8ea;border:1px solid #d9ebc8}
-.pl-badge{position:relative;width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#F7F1E2;box-shadow:0 0 0 3px #E08E0B}
-.pl-badge.on-plot{width:78px;height:78px}
-.pl-badge.on-card{width:116px;height:116px}
-.pl-badge.is-locked{background:#E7E2D4;box-shadow:0 0 0 3px #C8BEB0}
-.pl-bob{display:flex;width:72%;height:72%;transform-origin:50% 80%;animation:pl-bob 3.6s ease-in-out infinite;animation-delay:calc(var(--pl-i, 0) * -.45s)}
-.pl-badge.is-locked .pl-bob{animation:none}
+.pl-badge{position:relative;width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#F7F1E2;box-shadow:0 0 0 3px #E08E0B}
+.pl-badge.on-plot{width:104px;height:104px}
+.pl-badge.on-card{width:128px;height:128px}
+.pl-badge.is-locked{background:#F4EFE3;box-shadow:0 0 0 3px #E4C56A}
+.pl-bob{display:flex;width:80%;height:80%;transform-origin:50% 80%;animation:pl-bob 3.6s ease-in-out infinite;animation-delay:calc(var(--pl-i, 0) * -.45s)}
+.pl-badge.is-locked .pl-bob{opacity:.6;filter:saturate(.55);animation:none}
+.pl-lock{z-index:1}
 .pl-badge:hover .pl-bob,.pl-badge:active .pl-bob{animation:pl-pop .34s ease}
 .pl-bob svg{width:100%;height:100%;display:block}
-.pl-lock{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px}
-.pl-lock svg{width:18px;height:18px;display:block}
+.pl-lock{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#F2A516;box-shadow:0 0 0 2px #fffdf6;display:grid;place-items:center}
+.pl-lock svg{width:14px;height:14px;display:block}
+@media (max-width:560px){.pl-badge.on-plot{width:88px;height:88px}}
 .pl-spark{position:absolute;inset:-6px;border-radius:50%;border:2px solid #F2A516;pointer-events:none;animation:pl-spark .8s ease-out both}
 .pl-mini{display:inline-block;width:15px;height:15px;vertical-align:-3px;flex:none}
 .pl-mini svg{width:15px;height:15px;display:block}
