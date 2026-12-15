@@ -1,0 +1,27 @@
+/* Flat pots and a short grow. The page still owns layout; this only restyles the pot and the drawing motion. */
+.pot{
+  width:70px;height:18px;margin:2px auto 0;
+  background:#C46A1A;
+  border-radius:3px 3px 12px 12px;
+  box-shadow:inset 0 -6px 0 #A35616;
+}
+.pot::before{
+  left:-4px;right:-4px;top:-6px;height:8px;
+  background:#E08E0B;
+  border-radius:5px;
+  box-shadow:none;
+}
+.soil{left:8px;right:8px;top:-1px;height:6px;background:#5C3A1E}
+.plot.locked .pot{filter:none;background:#B7A898;box-shadow:inset 0 -6px 0 #9A8B7A}
+.plot.locked .pot::before{background:#D2C6B6;box-shadow:none}
+.plot.locked .soil{background:#8A8178}
+
+.g-art .g-grow{transform-box:fill-box;transform-origin:50% 100%}
+.g-sprout .g-grow,.g-bud .g-grow{animation:g-rise .65s ease-out both}
+.g-bloom .g-head{transform-box:fill-box;transform-origin:center;animation:g-open .7s ease-out both}
+.g-tree .g-grow{animation:g-rise .8s ease-out both}
+@keyframes g-rise{from{transform:translateY(7px)}to{transform:none}}
+@keyframes g-open{from{transform:scale(.94)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .g-art .g-grow,.g-bloom .g-head,.g-tree .g-grow{animation:none}
+}
